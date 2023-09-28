@@ -4,19 +4,25 @@
 ### PLasma Mortar
 _SYNTAX_
 
+```sqf
 target: [Position], [Object] or [String] - Target position, can be object, position or marker name
 ammo: String - we use the covenant mortar shell "FC_Mortar_Test".
 radius: Number - (Optional, default 100) radius of target area in meters
 rounds: Number - (Optional, default 10) number of rounds to be fired
 delay: Array or Number - (Optional, default 1) delay between rounds
-conditionEnd: Code - (Optional, default { false }) Condition to end bombardment before all rounds are fired
+conditionEnd: Code - (Optional, default { false }) Condition to end bombardment before all rounds are fired``
 safezone: Number - (Optional, default 0) Safezone radius - minimal distance from the target position where shells may be directed at
 alt: Number - (Optional, default 2000) Altitude where the shell will be created
 speed: Number - (Optional, default 150) Descending velocity, in m/s. Default is 150, if you use flare as ammo, set it to lower value (1-5) to let it fall down slowly
+```
 
-CODE: `[target, "FC_Mortar_Test", radius, rounds, delay, conditionEnd, safezone, alt, speed] spawn BIS_fnc_fireSupportVirtual;`
+```sqf
+CODE: [target, "FC_Mortar_Test", radius, rounds, delay, conditionEnd, safezone, alt, speed] spawn BIS_fnc_fireSupportVirtual;
+```
 
-`Example: [MissionPlacedOBJ, "FC_Mortar_Test", 250, 10, 1, {false}, 0, 2000, 150] spawn BIS_fnc_fireSupportVirtual;`
+```sqf
+Example: [MissionPlacedOBJ, "FC_Mortar_Test", 250, 10, 1, {false}, 0, 2000, 150] spawn BIS_fnc_fireSupportVirtual;
+```
 
 ## UNSC
 ### WIP
