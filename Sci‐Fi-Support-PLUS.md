@@ -62,7 +62,7 @@ delay: Array or Number - (Optional, default 0.04) delay between rounds
 conditionEnd: Code - (Optional, default { false }) Condition to end bombardment before all rounds are fired``
 safezone: Number - (Optional, default 0) Safezone radius - minimal distance from the target position where shells may be directed at
 alt: Number - (Optional, default 2000) Altitude where the shell will be created
-speed: Number - (Optional, default 150) Descending velocity, in m/s. Default is 150, if you use flare as ammo, set it to lower value (1-5) to let it fall down slowly
+speed: Number - (Optional, default 500) Descending velocity, in m/s. Default is 150, if you use flare as ammo, set it to lower value (1-5) to let it fall down slowly
 ```
 
 _EXAMPLES_
@@ -71,7 +71,7 @@ CODE: [target, "OPTRE_B_20mm_HEIAP", radius, rounds, delay, conditionEnd, safezo
 ```
 
 ```sqf
-EXAMPLE: [MissionPlacedOBJ, "OPTRE_B_20mm_HEIAP", 250, 10, 0.04, {false}, 0, 2000, 150] spawn BIS_fnc_fireSupportVirtual;
+EXAMPLE: [MissionPlacedOBJ, "OPTRE_B_20mm_HEIAP", 250, 10, 0.04, {false}, 0, 2000, 500] spawn BIS_fnc_fireSupportVirtual;
 ```
 
 ## Flood
