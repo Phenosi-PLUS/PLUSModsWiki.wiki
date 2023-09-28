@@ -1,7 +1,7 @@
 # Functions
 
 ## Covenant
-### Plasma Mortar
+### Plasma Mortar / Storm
 _SYNTAX_
 
 ```sqf
