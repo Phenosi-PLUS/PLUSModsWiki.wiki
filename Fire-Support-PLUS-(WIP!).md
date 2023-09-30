@@ -100,7 +100,7 @@ EXAMPLE: [MissionPlacedOBJ, "Smoke_82mm_AMOS_White", _Radius, _Amount, 3, {false
 _SYNTAX_
 
 ```sqf
-Yield (kT): Value - strength of the blast in kilotons of TNT equivalent (Min. 0.1, to Max. 250Kt)
+Yield (kT): VALUE - strength of the blast in kilotons of TNT equivalent (Min. 0.1, to Max. 250Kt)
 Debug : True or False - Spawn debug markers and information (Default: False)
 Crater: True or False - Generate a crater (Default: true)
 Blast Wave: True or False -Damaging blast wave (Default: true)
@@ -112,8 +112,8 @@ Fireball: True or False - fireball and light effects (Default: true)
 Condensation Rings: True or False - Condensation Rings are spawned, IF weather is humid enough (Default: true)
 Lingering Smoke: True or False - Lingering Smoke around blast site (Default: true)
 Mushroom Cloud: True or False - Mushroom Cloud rising above the blast (Default: true)
-Fire Probability: Value - Probability that fires errupt, set to -1 to disable (min. -1, to Max. 1)
-Radiation Duration: Value - Duration of radiation around blast in minutes, set to -1 to disable (Min. 1, to Max. 120)
+Fire Probability: VALUE - Probability that fires errupt, set to -1 to disable (min. -1, to Max. 1)
+Radiation Duration: VALUE - Duration of radiation around blast in minutes, set to -1 to disable (Min. 1, to Max. 120)
 ```
 
 _EXAMPLES_
@@ -123,4 +123,25 @@ CODE: [_pos, _Yield, _Debug, [_Crater, _BlastWave, _Directradiation, _SmokeSpike
 
 ```sqf
 EXAMPLE:  [MissionPlacedOBJ, 5, false, [true, true, true, true, true, true, true, true, true, true], 0.1, 120] remoteExec ["PHAN_freestylesNuclearBlast_fnc_initBlast", 2];
+```
+
+### ALIAS's Nuke
+_SYNTAX_
+
+```sqf
+Radius: VALUE - Area where damage and radiation will be effective in meters, IF RADIUS IS 0 THEN DAMAGE IS DISABLED! (Min. 0, to Max. 12000)
+Damage Buildings: Disable or enable buildings being damaged by the nuke (Default: True)
+Weather effects: True or False - Disable or enable weather effects being created by the nuke (Default: true)
+Radiation: True or False - Disable or enable radiation being created by the nuke (Default: true)
+Fallout: True or False - Disable or enable fallout being created by the nuke (Default: true)
+EMP range: VALUE - Meters, area where the EMP effect will be effective, IF RADIUS IS 0 THEN EMP IS DISABLED! (Min. 600, to Max. 10000)
+```
+
+_EXAMPLES_
+```sqf
+CODE: [MissionPlacedOBJ,_Radius,_Bdamage,_weatherEffect,_radiation,_fallout,_EMPrange] remoteExec ["PHAN_fnc_alias_nuke", 0, true];
+```
+
+```sqf
+EXAMPLE: [MissionPlacedOBJ,1000,true,true,true,true,600] remoteExec ["PHAN_fnc_alias_nuke", 0, true];
 ```
