@@ -134,7 +134,7 @@ Damage Buildings: Disable or enable buildings being damaged by the nuke (Default
 Weather effects: True or False - Disable or enable weather effects being created by the nuke (Default: true)
 Radiation: True or False - Disable or enable radiation being created by the nuke (Default: true)
 Fallout: True or False - Disable or enable fallout being created by the nuke (Default: true)
-EMP range: VALUE - Meters, area where the EMP effect will be effective, IF RADIUS IS 0 THEN EMP IS DISABLED! (Min. 600, to Max. 10000)
+EMP range: VALUE - Meters, area where the EMP effect will be effective, IF RADIUS IS 0 THEN EMP IS DISABLED! (Min. 0, to Max. 10000)
 ```
 
 _EXAMPLES_
