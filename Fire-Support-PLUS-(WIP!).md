@@ -95,3 +95,32 @@ CODE: [target, "Smoke_82mm_AMOS_White", radius, rounds, delay, conditionEnd, saf
 ```sqf
 EXAMPLE: [MissionPlacedOBJ, "Smoke_82mm_AMOS_White", _Radius, _Amount, 3, {false}, 0, 750, 150] spawn BIS_fnc_fireSupportVirtual;
 ```
+
+### Smoke Shell (White)
+_SYNTAX_
+
+```sqf
+Yield (kT): Value - strength of the blast in kilotons of TNT equivalent (Min. 0.1, to Max. 250Kt)
+Debug : True or False - Spawn debug markers and information (Default: False)
+Crater: True or False - Generate a crater (Default: true)
+Blast Wave: True or False -Damaging blast wave (Default: true)
+Direct radiation: True or False - Thermal and Nuclear radiation (Default: true)
+Smoke Spikes: True or False - Smoke Spike effects (Default: true)
+Dust Wave: True or False - expanding dust wave effect (Default: true)
+Sound: True or False - Sound and Screenshake effects(Default: true)
+Fireball: True or False - fireball and light effects (Default: true)
+Condensation Rings: True or False - Condensation Rings are spawned, IF weather is humid enough (Default: true)
+Lingering Smoke: True or False - Lingering Smoke around blast site (Default: true)
+Mushroom Cloud: True or False - Mushroom Cloud rising above the blast (Default: true)
+Fire Probability: Value - Probability that fires errupt, set to -1 to disable (min. -1, to Max. 1)
+Radiation Duration: Value - Duration of radiation around blast in minutes, set to -1 to disable (Min. 1, to Max. 120)
+```
+
+_EXAMPLES_
+```sqf
+CODE: [_pos, _Yield, _Debug, [_Crater, _BlastWave, _Directradiation, _SmokeSpikes, _DustWave, _Sound, _fireball, _CondensationRings, _LingeringSmoke, _MushroomCloud], _fireProbability, _radiationDuration] remoteExec ["PHAN_freestylesNuclearBlast_fnc_initBlast", 2];
+```
+
+```sqf
+EXAMPLE:  [MissionPlacedOBJ, 5, false, [true, true, true, true, true, true, true, true, true, true], 0.1, 120] remoteExec ["PHAN_freestylesNuclearBlast_fnc_initBlast", 2];
+```
