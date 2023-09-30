@@ -96,7 +96,7 @@ CODE: [target, "Smoke_82mm_AMOS_White", radius, rounds, delay, conditionEnd, saf
 EXAMPLE: [MissionPlacedOBJ, "Smoke_82mm_AMOS_White", _Radius, _Amount, 3, {false}, 0, 750, 150] spawn BIS_fnc_fireSupportVirtual;
 ```
 
-### Smoke Shell (White)
+### Variable Nuke (Freestyle's nuke)
 _SYNTAX_
 
 ```sqf
