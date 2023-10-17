@@ -143,7 +143,7 @@ CODE: [_pos,_Radius] remoteExec ["PHAN_fnc_RodsFromGod", 0, true];
 ```sqf
 EXAMPLE:
 _pos = (getpos MissionPlacedOBJ);
-[_pos,100] remoteExec ["PHAN_fnc_RodsFromGod", 0, true];
+[_pos,100] remoteExec ["PHAN_fnc_RodsFromGod", 250, true];
 ```
 
 ### Napalm Bomb
