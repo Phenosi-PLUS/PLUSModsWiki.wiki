@@ -28,7 +28,7 @@ EXAMPLE: [MissionPlacedOBJ, "R_230mm_HE", 1, 1, 10, {false}, 0, 2000, 150] spawn
 _SYNTAX_
 
 ```sqf
-_pos : [Array] format [PositionAGLS] - where Z is the height over the surface underneath, example: _pos = (getpos _this);
+_pos : [Array] format [PositionAGLS] - Example: _pos = (getpos _this);
 ```
 
 _EXAMPLES_
@@ -131,7 +131,7 @@ EXAMPLE: [MissionPlacedOBJ, "Smoke_82mm_AMOS_White", _Radius, _Amount, 3, {false
 _SYNTAX_
 
 ```sqf
-_pos : [Array] format [PositionAGLS] - where Z is the height over the surface underneath, example: _pos = (getpos _this);
+_pos : [Array] format [PositionAGLS] - Example: _pos = (getpos _this);
 _Radius : Effective Range of the Rods from God in Meters
 ```
 
@@ -150,7 +150,7 @@ _pos = (getpos MissionPlacedOBJ);
 _SYNTAX_
 
 ```sqf
-_pos : [Array] format [PositionAGLS] - where Z is the height over the surface underneath, example: _pos = (getpos _this);
+_pos : [Array] format [PositionAGLS] - Example: _pos = (getpos _this);
 ```
 
 _EXAMPLES_
@@ -168,7 +168,7 @@ _pos = (getpos MissionPlacedOBJ);
 _SYNTAX_
 
 ```sqf
-_pos : [Array] format [PositionAGLS] - where Z is the height over the surface underneath, example: _pos = (getpos _this);
+_pos : [Array] format [PositionAGLS] - Example: _pos = (getpos _this);
 _range : Range of destruction for the JDAM in Meters
 _crater : True or False - Enable Crater?
 ```
@@ -188,7 +188,7 @@ _pos = (getpos MissionPlacedOBJ);
 _SYNTAX_
 
 ```sqf
-_pos : [Array] format [PositionAGLS] - where Z is the height over the surface underneath, example: _pos = (getpos _this);
+_pos : [Array] format [PositionAGLS] - Example: _pos = (getpos _this);
 _duration : seconds - how long the fireworks show should go for
 ```
 
@@ -206,7 +206,7 @@ _pos = (getpos MissionPlacedOBJ);
 _SYNTAX_
 
 ```sqf
-_pos : [Array] format [PositionAGLS] - where Z is the height over the surface underneath, example: _pos = (getpos _this);
+_pos : [Array] format [PositionAGLS] - Example: _pos = (getpos _this);
 ```
 
 _EXAMPLES_
@@ -224,7 +224,7 @@ _pos = (getpos MissionPlacedOBJ);
 _SYNTAX_
 
 ```sqf
-_pos : [Array] format [PositionAGLS] - where Z is the height over the surface underneath, example: _pos = (getpos _this);
+_pos : [Array] format [PositionAGLS] - Example: _pos = (getpos _this);
 ```
 
 _EXAMPLES_
@@ -242,7 +242,7 @@ _pos = (getpos MissionPlacedOBJ);
 _SYNTAX_
 
 ```sqf
-_pos : [Array] format [PositionAGLS] - where Z is the height over the surface underneath, example: _pos = (getpos _this);
+_pos : [Array] format [PositionAGLS] - Example: _pos = (getpos _this);
 ```
 
 _EXAMPLES_
@@ -260,7 +260,7 @@ _pos = (getpos MissionPlacedOBJ);
 _SYNTAX_
 
 ```sqf
-_pos : [Array] format [PositionAGLS] - where Z is the height over the surface underneath, example: _pos = (getpos _this);
+_pos : [Array] format [PositionAGLS] - Example: _pos = (getpos _this);
 ```
 
 _EXAMPLES_
@@ -278,7 +278,7 @@ _pos = (getpos MissionPlacedOBJ);
 _SYNTAX_
 
 ```sqf
-_pos : [Array] format [PositionAGLS] - where Z is the height over the surface underneath, example: _pos = (getpos _this);
+_pos : [Array] format [PositionAGLS] - Example: _pos = (getpos _this);
 ```
 
 _EXAMPLES_
@@ -296,7 +296,7 @@ _pos = (getpos MissionPlacedOBJ);
 _SYNTAX_
 
 ```sqf
-_pos : [Array] format [PositionAGLS] - where Z is the height over the surface underneath, example: _pos = (getpos _this);
+_pos : [Array] format [PositionAGLS] - Example: _pos = (getpos _this);
 ```
 
 _EXAMPLES_
