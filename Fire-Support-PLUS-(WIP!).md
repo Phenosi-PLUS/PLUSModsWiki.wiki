@@ -118,6 +118,173 @@ CODE: [target, "Smoke_82mm_AMOS_White", radius, rounds, delay, conditionEnd, saf
 EXAMPLE: [MissionPlacedOBJ, "Smoke_82mm_AMOS_White", _Radius, _Amount, 3, {false}, 0, 750, 150] spawn BIS_fnc_fireSupportVirtual;
 ```
 
+### Rods From God
+_SYNTAX_
+
+```sqf
+_pos : [Array] format [PositionAGLS] - where Z is the height over the surface underneath, example: _pos = (getpos _this);
+_Radius : Effective Range of the Rods from God in Meters
+```
+
+_EXAMPLES_
+```sqf
+CODE: [_pos,_Radius] remoteExec ["PHAN_fnc_RodsFromGod", 0, true];
+```
+
+```sqf
+EXAMPLE: [(_pos = (getpos MissionPlacedOBJ)),100] remoteExec ["PHAN_fnc_RodsFromGod", 0, true];
+```
+
+### Napalm Bomb
+_SYNTAX_
+
+```sqf
+_pos : [Array] format [PositionAGLS] - where Z is the height over the surface underneath, example: _pos = (getpos _this);
+```
+
+_EXAMPLES_
+```sqf
+CODE: [_pos] remoteExec ["PHAN_fnc_Napalm_Bomb", 0, true];
+```
+
+```sqf
+EXAMPLE: [(_pos = (getpos MissionPlacedOBJ))] remoteExec ["PHAN_fnc_Napalm_Bomb", 0, true];
+```
+
+### JDAM
+_SYNTAX_
+
+```sqf
+_pos : [Array] format [PositionAGLS] - where Z is the height over the surface underneath, example: _pos = (getpos _this);
+_range : Range of destruction for the JDAM in Meters
+_crater : True or False - Enable Crater?
+```
+
+_EXAMPLES_
+```sqf
+CODE: [_pos, _range, _crater] remoteExec ["PHAN_fnc_JDAM", 0, true];
+```
+
+```sqf
+EXAMPLE: [(_pos = (getpos MissionPlacedOBJ)), 250, true] remoteExec ["PHAN_fnc_JDAM", 0, true];
+```
+
+### Fireworks
+_SYNTAX_
+
+```sqf
+_pos : [Array] format [PositionAGLS] - where Z is the height over the surface underneath, example: _pos = (getpos _this);
+_duration : seconds - how long the fireworks show should go for
+```
+
+_EXAMPLES_
+```sqf
+CODE: [_pos, _duration] remoteExec ["PHAN_fnc_Fireworks", 0, true];
+```
+
+```sqf
+EXAMPLE: [(_pos = (getpos MissionPlacedOBJ)), 60] remoteExec ["PHAN_fnc_Fireworks", 0, true];
+```
+### Cruise Missile
+_SYNTAX_
+
+```sqf
+_pos : [Array] format [PositionAGLS] - where Z is the height over the surface underneath, example: _pos = (getpos _this);
+```
+
+_EXAMPLES_
+```sqf
+CODE: [_pos] remoteExec ["PHAN_fnc_230mm_Venator_Cruise_Missile", 0, true];
+```
+
+```sqf
+EXAMPLE: [(_pos = (getpos MissionPlacedOBJ))] remoteExec ["PHAN_fnc_230mm_Venator_Cruise_Missile", 0, true];
+```
+
+### 230mm Heat Seaking Rocket
+_SYNTAX_
+
+```sqf
+_pos : [Array] format [PositionAGLS] - where Z is the height over the surface underneath, example: _pos = (getpos _this);
+```
+
+_EXAMPLES_
+```sqf
+CODE: [_pos] remoteExec ["PHAN_fnc_230mm_Heat_Seeking", 0, true];
+```
+
+```sqf
+EXAMPLE: [(_pos = (getpos MissionPlacedOBJ))] remoteExec ["PHAN_fnc_230mm_Heat_Seeking", 0, true];
+```
+
+### 230mm Mine / Rocket UXO
+_SYNTAX_
+
+```sqf
+_pos : [Array] format [PositionAGLS] - where Z is the height over the surface underneath, example: _pos = (getpos _this);
+```
+
+_EXAMPLES_
+```sqf
+CODE: [_pos] remoteExec ["PHAN_fnc_230mm_Mine", 0, true];
+```
+
+```sqf
+EXAMPLE: [(_pos = (getpos MissionPlacedOBJ))] remoteExec ["PHAN_fnc_230mm_Mine", 0, true];
+```
+
+### 230mm Buckshot Rocket
+_SYNTAX_
+
+```sqf
+_pos : [Array] format [PositionAGLS] - where Z is the height over the surface underneath, example: _pos = (getpos _this);
+```
+
+_EXAMPLES_
+```sqf
+CODE: [_pos] remoteExec ["PHAN_fnc_230mm_Buckshot", 0, true];
+```
+
+```sqf
+EXAMPLE: [(_pos = (getpos MissionPlacedOBJ))] remoteExec ["PHAN_fnc_230mm_Buckshot", 0, true];
+```
+
+### 230mm Fletchette Rocket
+_SYNTAX_
+
+```sqf
+_pos : [Array] format [PositionAGLS] - where Z is the height over the surface underneath, example: _pos = (getpos _this);
+```
+
+_EXAMPLES_
+```sqf
+CODE: [_pos] remoteExec ["PHAN_fnc_230mm_Fletchette", 0, true];
+```
+
+```sqf
+EXAMPLE: [(_pos = (getpos MissionPlacedOBJ))] remoteExec ["PHAN_fnc_230mm_Fletchette", 0, true];
+```
+
+### Training Munitions
+_SYNTAX_
+
+```sqf
+_pos : [Array] format [PositionAGLS] - where Z is the height over the surface underneath, example: _pos = (getpos _this);
+```
+
+_EXAMPLES_
+```sqf
+[_pos] remoteExec ["PHAN_fnc_82mm_Training_Shell", 0, true];
+[_pos] remoteExec ["PHAN_fnc_105mm_Training_Shell", 0, true];
+[_pos] remoteExec ["PHAN_fnc_230mm_Training_Rocket", 0, true];
+```
+
+```sqf
+[(_pos = (getpos MissionPlacedOBJ))] remoteExec ["PHAN_fnc_82mm_Training_Shell", 0, true];
+[(_pos = (getpos MissionPlacedOBJ))] remoteExec ["PHAN_fnc_105mm_Training_Shell", 0, true];
+[(_pos = (getpos MissionPlacedOBJ))] remoteExec ["PHAN_fnc_230mm_Training_Rocket", 0, true]
+```
+
 ### Variable Nuke (Freestyle's nuke)
 _SYNTAX_
 
