@@ -23,6 +23,28 @@ CODE: [target, "R_230mm_HE", radius, rounds, delay, conditionEnd, safezone, alt,
 ```sqf
 EXAMPLE: [MissionPlacedOBJ, "R_230mm_HE", 1, 1, 10, {false}, 0, 2000, 150] spawn BIS_fnc_fireSupportVirtual;
 ```
+### 122mm Artillery Rocket / Rocket barrage
+_SYNTAX_
+
+```sqf
+_pos : is Positional data of the target, example: _pos = (getpos _this);
+```
+
+_EXAMPLES_
+```sqf
+CODE: [_pos] remoteExec ["PHAN_fnc_122mm_Artillery_Rocket", 0, true];
+```
+
+```sqf
+EXAMPLE: [(_pos = (getpos MissionPlacedOBJ))] remoteExec ["PHAN_fnc_122mm_Artillery_Rocket", 0, true];
+```
+```sqf
+Barrage EXAMPLE: 
+for "_bombi" from 1 to (_amount) do {sleep 1;
+ [(_pos = (getpos MissionPlacedOBJ))] remoteExec ["PHAN_fnc_122mm_Artillery_Rocket", 0, true];
+ };
+};
+```
 
 ### 82mm Mortar Barrage
 _SYNTAX_
