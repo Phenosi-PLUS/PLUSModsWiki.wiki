@@ -27,7 +27,7 @@ EXAMPLE: [MissionPlacedOBJ, "R_230mm_HE", 1, 1, 10, {false}, 0, 2000, 150] spawn
 _SYNTAX_
 
 ```sqf
-_pos : is Positional data of the target, example: _pos = (getpos _this);
+_pos : [Array] format [PositionAGLS] - where Z is the height over the surface underneath, example: _pos = (getpos _this);
 ```
 
 _EXAMPLES_
