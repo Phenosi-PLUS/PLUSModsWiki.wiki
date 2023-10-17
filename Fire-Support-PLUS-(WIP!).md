@@ -23,6 +23,7 @@ CODE: [target, "R_230mm_HE", radius, rounds, delay, conditionEnd, safezone, alt,
 ```sqf
 EXAMPLE: [MissionPlacedOBJ, "R_230mm_HE", 1, 1, 10, {false}, 0, 2000, 150] spawn BIS_fnc_fireSupportVirtual;
 ```
+
 ### 122mm Artillery Rocket / Rocket barrage
 _SYNTAX_
 
@@ -36,13 +37,21 @@ CODE: [_pos] remoteExec ["PHAN_fnc_122mm_Artillery_Rocket", 0, true];
 ```
 
 ```sqf
-EXAMPLE: [(_pos = (getpos MissionPlacedOBJ))] remoteExec ["PHAN_fnc_122mm_Artillery_Rocket", 0, true];
+EXAMPLE:
+_pos = (getpos MissionPlacedOBJ);
+[_pos] remoteExec ["PHAN_fnc_122mm_Artillery_Rocket", 0, true];
 ```
 ```sqf
 Barrage EXAMPLE: 
-for "_bombi" from 1 to (_amount) do {sleep 1;
- [(_pos = (getpos MissionPlacedOBJ))] remoteExec ["PHAN_fnc_122mm_Artillery_Rocket", 0, true];
+for "_bombi" from 1 to (_amount) do {
+
+sleep 1;
+
+_pos = (getpos MissionPlacedOBJ);
+[_pos = (getpos MissionPlacedOBJ))] remoteExec ["PHAN_fnc_122mm_Artillery_Rocket", 0, true];
+
  };
+
 };
 ```
 
@@ -132,7 +141,9 @@ CODE: [_pos,_Radius] remoteExec ["PHAN_fnc_RodsFromGod", 0, true];
 ```
 
 ```sqf
-EXAMPLE: [(_pos = (getpos MissionPlacedOBJ)),100] remoteExec ["PHAN_fnc_RodsFromGod", 0, true];
+EXAMPLE:
+_pos = (getpos MissionPlacedOBJ);
+[_pos,100] remoteExec ["PHAN_fnc_RodsFromGod", 0, true];
 ```
 
 ### Napalm Bomb
@@ -148,7 +159,9 @@ CODE: [_pos] remoteExec ["PHAN_fnc_Napalm_Bomb", 0, true];
 ```
 
 ```sqf
-EXAMPLE: [(_pos = (getpos MissionPlacedOBJ))] remoteExec ["PHAN_fnc_Napalm_Bomb", 0, true];
+EXAMPLE:
+_pos = (getpos MissionPlacedOBJ);
+[_pos] remoteExec ["PHAN_fnc_Napalm_Bomb", 0, true];
 ```
 
 ### JDAM
@@ -166,7 +179,9 @@ CODE: [_pos, _range, _crater] remoteExec ["PHAN_fnc_JDAM", 0, true];
 ```
 
 ```sqf
-EXAMPLE: [(_pos = (getpos MissionPlacedOBJ)), 250, true] remoteExec ["PHAN_fnc_JDAM", 0, true];
+EXAMPLE:
+_pos = (getpos MissionPlacedOBJ);
+[_pos, 250, true] remoteExec ["PHAN_fnc_JDAM", 0, true];
 ```
 
 ### Fireworks
@@ -183,7 +198,9 @@ CODE: [_pos, _duration] remoteExec ["PHAN_fnc_Fireworks", 0, true];
 ```
 
 ```sqf
-EXAMPLE: [(_pos = (getpos MissionPlacedOBJ)), 60] remoteExec ["PHAN_fnc_Fireworks", 0, true];
+EXAMPLE:
+_pos = (getpos MissionPlacedOBJ);
+[_pos, 60] remoteExec ["PHAN_fnc_Fireworks", 0, true];
 ```
 ### Cruise Missile
 _SYNTAX_
@@ -198,7 +215,9 @@ CODE: [_pos] remoteExec ["PHAN_fnc_230mm_Venator_Cruise_Missile", 0, true];
 ```
 
 ```sqf
-EXAMPLE: [(_pos = (getpos MissionPlacedOBJ))] remoteExec ["PHAN_fnc_230mm_Venator_Cruise_Missile", 0, true];
+EXAMPLE:
+_pos = (getpos MissionPlacedOBJ);
+[_pos] remoteExec ["PHAN_fnc_230mm_Venator_Cruise_Missile", 0, true];
 ```
 
 ### 230mm Heat Seaking Rocket
@@ -214,7 +233,9 @@ CODE: [_pos] remoteExec ["PHAN_fnc_230mm_Heat_Seeking", 0, true];
 ```
 
 ```sqf
-EXAMPLE: [(_pos = (getpos MissionPlacedOBJ))] remoteExec ["PHAN_fnc_230mm_Heat_Seeking", 0, true];
+EXAMPLE:
+_pos = (getpos MissionPlacedOBJ);
+[_pos] remoteExec ["PHAN_fnc_230mm_Heat_Seeking", 0, true];
 ```
 
 ### 230mm Mine / Rocket UXO
@@ -230,7 +251,9 @@ CODE: [_pos] remoteExec ["PHAN_fnc_230mm_Mine", 0, true];
 ```
 
 ```sqf
-EXAMPLE: [(_pos = (getpos MissionPlacedOBJ))] remoteExec ["PHAN_fnc_230mm_Mine", 0, true];
+EXAMPLE:
+_pos = (getpos MissionPlacedOBJ);
+[_pos] remoteExec ["PHAN_fnc_230mm_Mine", 0, true];
 ```
 
 ### 230mm Buckshot Rocket
@@ -246,7 +269,9 @@ CODE: [_pos] remoteExec ["PHAN_fnc_230mm_Buckshot", 0, true];
 ```
 
 ```sqf
-EXAMPLE: [(_pos = (getpos MissionPlacedOBJ))] remoteExec ["PHAN_fnc_230mm_Buckshot", 0, true];
+EXAMPLE:
+_pos = (getpos MissionPlacedOBJ);
+[_pos] remoteExec ["PHAN_fnc_230mm_Buckshot", 0, true];
 ```
 
 ### 230mm Fletchette Rocket
@@ -262,7 +287,9 @@ CODE: [_pos] remoteExec ["PHAN_fnc_230mm_Fletchette", 0, true];
 ```
 
 ```sqf
-EXAMPLE: [(_pos = (getpos MissionPlacedOBJ))] remoteExec ["PHAN_fnc_230mm_Fletchette", 0, true];
+EXAMPLE:
+_pos = (getpos MissionPlacedOBJ);
+[_pos] remoteExec ["PHAN_fnc_230mm_Fletchette", 0, true];
 ```
 
 ### Training Munitions
@@ -280,9 +307,11 @@ _EXAMPLES_
 ```
 
 ```sqf
-[(_pos = (getpos MissionPlacedOBJ))] remoteExec ["PHAN_fnc_82mm_Training_Shell", 0, true];
-[(_pos = (getpos MissionPlacedOBJ))] remoteExec ["PHAN_fnc_105mm_Training_Shell", 0, true];
-[(_pos = (getpos MissionPlacedOBJ))] remoteExec ["PHAN_fnc_230mm_Training_Rocket", 0, true]
+EXAMPLE:
+_pos = (getpos MissionPlacedOBJ);
+[_pos] remoteExec ["PHAN_fnc_82mm_Training_Shell", 0, true]; //OR
+[_pos] remoteExec ["PHAN_fnc_105mm_Training_Shell", 0, true]; //OR
+[_pos] remoteExec ["PHAN_fnc_230mm_Training_Rocket", 0, true];
 ```
 
 ### Variable Nuke (Freestyle's nuke)
