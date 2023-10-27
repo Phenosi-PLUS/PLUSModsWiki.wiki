@@ -199,5 +199,15 @@ CODE: [_snowfall,_duration_storm,_ambient_sounds_al,_breath_vapors,_snow_burst,_
 
 ```sqf
 EXAMPLE:
-[_snowfall,_duration_storm,_ambient_sounds_al,_breath_vapors,_snow_burst,_effect_on_objects,_vanilla_fog,_no_snow_indoor,_local_fog,_intensifywind,_unitsneeze] remoteExec ["PHEN_fnc_al_snow", 0, true];
+[true,180,15,true,7,true,false,true,true,false,false] remoteExec ["PHEN_fnc_al_snow", 0, true];
+```
+
+### Snowfall
+_CODE/EXAMPLES_
+```sqf
+// START Snowfall
+[] call PHEN_fnc_Snowfall;
+
+//DELETE Snowfall
+[] call PHEN_fnc_Reset_Snowfall;
 ```
