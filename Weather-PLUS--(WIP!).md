@@ -211,3 +211,133 @@ _CODE/EXAMPLES_
 //DELETE Snowfall
 [] call PHEN_fnc_Reset_Snowfall;
 ```
+
+### Monsoon
+_SYNTAX_
+
+```sqf
+_direction_monsoon : Number - From 0 to 360, direction towards the wind blows expressed in compass degrees. USE THIS REFERENCE: N=359 E=91 S=181 W=271
+_duration_monsoon : Number - life time of the monsoon expressed in seconds (default: 920)
+_effect_on_objects : Boolean can either be true or False. - occasionally a random object will be pushed by the wind during the wind gusts (default: true)
+_debris : Boolean can either be true or False. - Make it false if you dont want branches and stuff flying around (default: true)
+_fog_rain :Boolean can either be true or False. - fog around players will be generated out of particles (default: true)
+_rain_drops : Boolean can either be true or False. - rain drops around players will be generated (default: true)
+_thunder : Boolean can either be true or False. - you will hear thunders and see lights otherwise only vanilla thunder will be present. (default: true)
+_delay_thunder : Number - a delay in seconds will be generated between thunders (default: 60)
+```
+
+_EXAMPLES_
+```sqf
+CODE: [_direction_monsoon, _duration_monsoon, _effect_on_objects,_debris,_fog_rain,_rain_drops,_thunder,_delay_thunder] call PHEN_fnc_Monsoon;
+```
+
+```sqf
+EXAMPLE:
+[45,920,true,true,true,true,true,60] call PHEN_fnc_Monsoon;
+```
+
+### Dust Storm
+_SYNTAX_
+
+```sqf
+_direction_monsoon : Number - From 0 to 360, direction towards the wind blows expressed in compass degrees. USE THIS REFERENCE: N=359 E=91 S=181 W=271
+_duration_monsoon : Number - life time of the duststorm expressed in seconds (default: 600)
+_effect_on_objects : Boolean can either be true or False. - occasionally a random object will be pushed by the wind (default: true)
+_wall_of_dust : Boolean can either be true or False. - A wall of dust is created, slowly rolling over in the set direction (default: true)
+_lethal_wall :Boolean can either be true or False. - The wall of dust becomes destructive (default: false)
+_visibility : Boolean can either be true or False. - As higher the number is as lower the visility and viceversa (default: 0.5)
+```
+
+_EXAMPLES_
+```sqf
+CODE: [_direction_duststorm,_my_dust_storm_duration,_effect_on_objects,_wall_of_dust,_lethal_wall,_visibility] remoteExec ["PHEN_fnc_al_duststorm", 0, true];
+```
+
+```sqf
+EXAMPLE:
+[45,600,true,true,false,0.5] remoteExec ["PHEN_fnc_al_duststorm", 0, true];
+```
+
+### Falling Stars
+_SYNTAX_
+
+```sqf
+_delay : Number - delay in seconds between Fallinstar occurence that spawns around a random player (default: 60)
+_delay2 : Number - Random delay modifier in seconds between Falling star occurence that spawns around a random player, HOWEVER You can leave this at '1' to Disable. (default: 120)
+```
+
+_EXAMPLES_
+```sqf
+//START Falling Stars
+[_delay,_delay2] call PHEN_fnc_Falling_Stars;
+
+//STOP Falling Stars
+[] call PHEN_fnc_Reset_Falling_Stars;
+```
+
+```sqf
+EXAMPLE:
+//START Falling Stars
+[60,120] call PHEN_fnc_Falling_Stars;
+
+//STOP Falling Stars
+[] call PHEN_fnc_Reset_Falling_Stars;
+```
+
+### Meteor Storm
+_SYNTAX_
+
+```sqf
+_delay : Number - delay in seconds between Meteor Storm occurence that spawns around a random player (default: 60)
+_delay2 : Number - Random delay modifier in seconds between Meteor Storm occurence that spawns around a random player, HOWEVER You can leave this at '1' to Disable. (default: 120)
+```
+
+_EXAMPLES_
+```sqf
+//START Falling Stars
+[_delay,_delay2] call PHEN_fnc_MeteorStorm;
+
+//STOP Falling Stars
+[] call PHEN_fnc_Reset_MeteorStorm;
+```
+
+```sqf
+EXAMPLE:
+//START Falling Stars
+[60,120] call PHEN_fnc_MeteorStorm;
+
+//STOP Falling Stars
+[] call PHEN_fnc_Reset_MeteorStorm;
+```
+
+### Volcano
+_SYNTAX_
+
+```sqf
+_pos : [Array] format [PositionAGLS] - Example: _pos = (getpos _this);
+_crater_radius: Number - meters, diameter for crater so you can adapt it to the choosen hill, recommended ar least 50 meters or more (default: 100)
+_delay_eruptions: Number - delay in seconds between eruptions, if the delay is smaller than 0 erruptions will be disabled (default: 30)
+_enable_crater_lava : If true SFX for caldera will be generated (default: true)
+_enable_lightning : If true lightning bolts will randomly show up in the smoke cloud (default: true)
+_enable_lava_flow : WIP!!! DON'T Use! (default: false)
+_lethal : If true units too close to crater will die, also units inside the crater will be killed (default: true)
+```
+
+_EXAMPLES_
+```sqf
+//START Volcano
+[_pos,_crater_radius,_delay_eruptions,_enable_crater_lava,_enable_lightning,_enable_lava_flow,_lethal] call PHEN_fnc_Volcano;
+
+//STOP Volcano
+[] call PHEN_fnc_Reset_Volcano;
+```
+
+```sqf
+EXAMPLE:
+//START Volcano
+_pos = (getpos MissionPlacedOBJ);
+[_pos,100,30,true,true,false,true] call PHEN_fnc_Volcano;
+
+//STOP Volcano
+[] call PHEN_fnc_Reset_Volcano;
+```
