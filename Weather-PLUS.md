@@ -1,5 +1,7 @@
 # Functions
 
+### Low fog (WIP!)
+
 ### Player fog
 _SYNTAX_
 
