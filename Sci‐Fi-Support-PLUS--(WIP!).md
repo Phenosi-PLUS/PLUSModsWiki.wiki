@@ -3,7 +3,7 @@
 ### Jump Ship in
 _SYNTAX_
 ```sqf
-_ship: Classname - classname of the ship you want to jump in.
+_ship: Classname (str) - classname of the ship you want to jump in, example: "COV_CCS".
 _position: [Array] format [PositionAGLS] - Example: _pos = (getpos _this);
 _altitude: Number - (default 750)
 _direction: Number - uses compass bearings, see: [0, 45, 90, 135, 180, 225, 270, 315];
