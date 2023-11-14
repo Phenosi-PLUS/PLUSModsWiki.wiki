@@ -103,6 +103,111 @@ _position = (getpos _MissionplacedOBJ);
 [_ship, (AGLToASL _position), 20, 250, 10, false] call PHAN_ScifiSupportPlus_fnc_FTL_CrashShip;
 ```
 
+
+## UNSC
+### Archer missile / Barrage
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+_radius: Number - Radius of the Firing area in Meters.
+_amount: Number - Number of munitions fired.
+```
+
+_EXAMPLES_
+```sqf
+CODES:
+// Single Missile
+[_position] call PHAN_ScifiSupportPlus_fnc_OPTRE_Archermissile;
+//Missile Barrage
+[_position, _radius, _amount] call PHAN_ScifiSupportPlus_fnc_OPTRE_Archermissile_Barrage;
+
+Example: 
+//Single Archer Missile
+_position = (getpos _MissionplacedOBJ);
+[_position] call PHAN_ScifiSupportPlus_fnc_OPTRE_Archermissile;
+
+//Archer Missile Barrage
+_position = (getpos _MissionplacedOBJ);
+[_position, 100, 12] call PHAN_ScifiSupportPlus_fnc_OPTRE_Archermissile_Barrage;
+```
+
+### Orbital Autocannon
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+_radius: Number - Radius of the Firing area in Meters.
+_amount: Number - Number of munitions fired.
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position, _radius, _amount] call PHAN_ScifiSupportPlus_fnc_OPTRE_Orbital_Autocannon;
+
+Example: 
+_position = (getpos _MissionplacedOBJ);
+[_position, 50, 100] call PHAN_ScifiSupportPlus_fnc_OPTRE_Orbital_Autocannon;
+```
+
+### Shredder Cannon
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+_radius: Number - Radius of the Firing area in Meters.
+_amount: Number - Number of munitions fired.
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position, _radius,_amount] call PHAN_ScifiSupportPlus_fnc_OPTRE_ShredderCannon;
+
+Example: 
+_position = (getpos _MissionplacedOBJ);
+[_position, 100,300] call PHAN_ScifiSupportPlus_fnc_OPTRE_ShredderCannon;
+```
+
+### MAC Strike
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position] call PHAN_ScifiSupportPlus_fnc_OPTRE_MACStrike;
+
+Example: 
+_position = (getpos _MissionplacedOBJ);
+[_position] call PHAN_ScifiSupportPlus_fnc_OPTRE_MACStrike;
+```
+### Squad drop pod (UNSC)
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+_dropside: Argument - The side the dropped units will be on, Example: west, east or resistance;
+_selection: Value - What type of Units to spawn.
+> 0 is Desert Camo
+> 1 is Marines (HCW) Camo
+> 2 is Marines Camo
+> 3 is Olive Camo
+> 4 is Snow Camo
+> 5 is Tropical Camo
+> 6 is Urban Camo
+> 7 is Woodland Camo
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position, _radius,_amount] call PHAN_ScifiSupportPlus_fnc_OPTRE_ShredderCannon;
+
+Example: 
+_position = (getpos _MissionplacedOBJ);
+[_position, 100,300] call PHAN_ScifiSupportPlus_fnc_OPTRE_ShredderCannon;
+```
+
 ## Covenant
 ### Plasma Mortar / Storm
 _SYNTAX_
@@ -150,31 +255,6 @@ CODE: [target, "OPTRE_FC_HeavyPlasma_Bolt_AAG", radius, rounds, delay, condition
 
 ```sqf
 EXAMPLE: [MissionPlacedOBJ, "OPTRE_FC_HeavyPlasma_Bolt_AAG", 250, 200, 0.1, {false}, 0, 2000, 500] spawn BIS_fnc_fireSupportVirtual;
-```
-
-## UNSC
-### Shredder Cannon
-_SYNTAX_
-
-```sqf
-target: [Position], [Object] or [String] - Target position, can be object, position or marker name
-ammo: String - we use "OPTRE_B_20mm_HEIAP".
-radius: Number - (Optional, default 100) radius of target area in meters
-rounds: Number - (Optional, default 10) number of rounds to be fired
-delay: Array or Number - (Optional, default 0.04) delay between rounds
-conditionEnd: Code - (Optional, default { false }) Condition to end bombardment before all rounds are fired``
-safezone: Number - (Optional, default 0) Safezone radius - minimal distance from the target position where shells may be directed at
-alt: Number - (Optional, default 2000) Altitude where the shell will be created
-speed: Number - (Optional, default 500) Descending velocity, in m/s. Default is 150, if you use flare as ammo, set it to lower value (1-5) to let it fall down slowly
-```
-
-_EXAMPLES_
-```sqf
-CODE: [target, "OPTRE_B_20mm_HEIAP", radius, rounds, delay, conditionEnd, safezone, alt, speed] spawn BIS_fnc_fireSupportVirtual;
-```
-
-```sqf
-EXAMPLE: [MissionPlacedOBJ, "OPTRE_B_20mm_HEIAP", 250, 10, 0.04, {false}, 0, 2000, 500] spawn BIS_fnc_fireSupportVirtual;
 ```
 
 ## Flood
