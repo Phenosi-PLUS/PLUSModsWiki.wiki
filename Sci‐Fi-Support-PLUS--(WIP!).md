@@ -16,7 +16,7 @@ _EXAMPLES_
 CODE: [_ship, _position, _altitude, _direction, _driftDistance, _driftTime] call PHAN_ScifiSupportPlus_fnc_FTL_JumpShipIn;
 
 Example: 
-_position (getpos _MissionplacedOBJ);
+_position = (getpos _MissionplacedOBJ);
 ["COV_CCS", _position, 750, 45, 1000, 10] call PHAN_ScifiSupportPlus_fnc_FTL_JumpShipIn;
 ```
 
@@ -43,7 +43,7 @@ Object: Argument - Reference to the ship that needs to jump out.
 
 _EXAMPLES_
 ```sqf
-CODE: [_object] call PHAN_ScifiSupportPlus_fnc_selectShip
+CODE: [_object] call PHAN_ScifiSupportPlus_fnc_selectShip;
 
 Example: 
 _object = _MissionplacedOBJ;
@@ -62,11 +62,18 @@ _altitude: Number (There is no default as it depends on the height you set for y
 
 _EXAMPLES_
 ```sqf
-CODE: [_object] call PHAN_ScifiSupportPlus_fnc_selectShip
+CODE: [_ship, _position, _turnDuration, _moveDuration, _altitude] call PHAN_ScifiSupportPlus_fnc_FTL_MoveShip;
 
 Example: 
-_object = _MissionplacedOBJ;
-[_object] call PHAN_ScifiSupportPlus_fnc_selectShip
+// Select the ship.
+[_MissionplacedShip] call PHAN_ScifiSupportPlus_fnc_selectShip;
+_ship = missionNamespace getVariable "PHAN_ScifiSupportPlus_selectedShip";
+
+// Get the position of the crash.
+_position = (getpos _MissionplacedOBJ);
+
+//Run the move function.
+[_ship, _position, 10, 15, 750] call PHAN_ScifiSupportPlus_fnc_FTL_MoveShip;
 ```
 
 ### Crash Ship
