@@ -201,13 +201,67 @@ _selection: Value - What type of Units to spawn.
 _EXAMPLES_
 ```sqf
 CODE:
-[_position, _radius,_amount] call PHAN_ScifiSupportPlus_fnc_OPTRE_ShredderCannon;
+[_position,_dropside,_selection] call PHAN_ScifiSupportPlus_fnc_OPTRE_SquadDropPod;
 
 Example: 
 _position = (getpos _MissionplacedOBJ);
-[_position, 100,300] call PHAN_ScifiSupportPlus_fnc_OPTRE_ShredderCannon;
+[_position,west,1] call PHAN_ScifiSupportPlus_fnc_OPTRE_SquadDropPod;
+```
+### Pelican Vehicle Drop
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+_Aircraft: Classname (str) - classname of the aircraft you want to use, example: "OPTRE_Pelican_unarmed".
+_dropvehicle: Classname (str) - classname of the vehicle you want to drop in, example: "OPTRE_M12_FAV".
+_addcrew: Boolean - IF true, Crew/units will be added to the dropped vehicle.
+_InsertDistance: Value - Distance in meters for how far away the aircraft will spawn.
+_Ship_direction: Number - uses Compass bearings, see: [0, 45, 90, 135, 180, 225, 270, 315];
 ```
 
+_EXAMPLES_
+```sqf
+CODE:
+[_position,_Aircraft,_dropvehicle,_addcrew,_InsertDistance,_Ship_direction] call PHAN_ScifiSupportPlus_fnc_OPTRE_PelicanVehicleDrop;
+
+Example: 
+_position = (getpos _MissionplacedOBJ);
+[_position,"OPTRE_Pelican_unarmed",OPTRE_M12_FAV,true,2000,45] call PHAN_ScifiSupportPlus_fnc_OPTRE_PelicanVehicleDrop;
+```
+### Structural Reinforcement
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+_StructureToDrop: Classname (str) - classname of the Structure you want to use.
+_sidetodrop: Argument - The side the dropped units will be on, Example: west, east or resistance;
+_Structure_direction: Number - uses Compass bearings, see: [0, 45, 90, 135, 180, 225, 270, 315];
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position,_StructureToDrop,_Structure_direction] call PHAN_ScifiSupportPlus_fnc_OPTRE_StructuralReinforcement;
+
+Example: 
+_position = (getpos _MissionplacedOBJ);
+[_position,"land_OPTRE_GuardShack",west,45] call PHAN_ScifiSupportPlus_fnc_OPTRE_StructuralReinforcement;
+```
+### Orbital Vehicle Deployment
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+_VehicleToDrop: Classname (str) - classname of the vehicle you want to drop.
+_AddCrewToggle: Boolean - Enable to add crew/units to the dropped vehicle.
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position,_VehicleToDrop,_AddCrewToggle] call PHAN_ScifiSupportPlus_fnc_OPTRE_OrbitalVehicleDeployment;
+
+Example: 
+_position = (getpos _MissionplacedOBJ);
+[_position,OPTRE_M12R_AA,true] call PHAN_ScifiSupportPlus_fnc_OPTRE_OrbitalVehicleDeployment;
+```
 ## Covenant
 ### Plasma Mortar / Storm
 _SYNTAX_
