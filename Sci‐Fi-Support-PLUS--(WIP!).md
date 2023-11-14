@@ -225,7 +225,7 @@ CODE:
 
 Example: 
 _position = (getpos _MissionplacedOBJ);
-[_position,"OPTRE_Pelican_unarmed",OPTRE_M12_FAV,true,2000,45] call PHAN_ScifiSupportPlus_fnc_OPTRE_PelicanVehicleDrop;
+[_position,"OPTRE_Pelican_unarmed","OPTRE_M12_FAV",true,2000,45] call PHAN_ScifiSupportPlus_fnc_OPTRE_PelicanVehicleDrop;
 ```
 ### Structural Reinforcement
 _SYNTAX_
@@ -263,52 +263,237 @@ _position = (getpos _MissionplacedOBJ);
 [_position,OPTRE_M12R_AA,true] call PHAN_ScifiSupportPlus_fnc_OPTRE_OrbitalVehicleDeployment;
 ```
 ## Covenant
-### Plasma Mortar / Storm
+### Plasma Mortar
 _SYNTAX_
-
 ```sqf
-target: [Position], [Object] or [String] - Target position, can be object, position or marker name
-ammo: String - we use "FC_Mortar_Test".
-radius: Number - (Optional, default 100) radius of target area in meters
-rounds: Number - (Optional, default 10) number of rounds to be fired
-delay: Array or Number - (Optional, default 1) delay between rounds
-conditionEnd: Code - (Optional, default { false }) Condition to end bombardment before all rounds are fired``
-safezone: Number - (Optional, default 0) Safezone radius - minimal distance from the target position where shells may be directed at
-alt: Number - (Optional, default 2000) Altitude where the shell will be created
-speed: Number - (Optional, default 150) Descending velocity, in m/s. Default is 150, if you use flare as ammo, set it to lower value (1-5) to let it fall down slowly
+_position: [Array] - Example: _pos = (getpos _this);
+_radius: Number - Radius of the Firing area in Meters.
+_amount: Number - Number of munitions fired.
 ```
 
 _EXAMPLES_
 ```sqf
-CODE: [target, "FC_Mortar_Test", radius, rounds, delay, conditionEnd, safezone, alt, speed] spawn BIS_fnc_fireSupportVirtual;
+CODE:
+[_position,_Radius,_Amount] call PHAN_ScifiSupportPlus_fnc_COV_PlasmaMortar;
+
+Example: 
+_position = (getpos _MissionplacedOBJ);
+[_position,50,6] call PHAN_ScifiSupportPlus_fnc_COV_PlasmaMortar;
 ```
 
+### Plasma Storm
+_SYNTAX_
 ```sqf
-EXAMPLE: [MissionPlacedOBJ, "FC_Mortar_Test", 250, 10, 1, {false}, 0, 2000, 150] spawn BIS_fnc_fireSupportVirtual;
+_position: [Array] - Example: _pos = (getpos _this);
+_radius: Number - Radius of the Firing area in Meters.
+_amount: Number - Number of munitions fired.
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position,_Radius,_Amount] call PHAN_ScifiSupportPlus_fnc_COV_PlasmaStorm;	
+
+Example: 
+_position = (getpos _MissionplacedOBJ);
+[_position,50,75] call PHAN_ScifiSupportPlus_fnc_COV_PlasmaStorm;	
 ```
 
 ### Needle Storm
 _SYNTAX_
-
 ```sqf
-target: [Position], [Object] or [String] - Target position, can be object, position or marker name
-ammo: String - we use "OPTRE_FC_HeavyPlasma_Bolt_AAG".
-radius: Number - (Optional, default 100) radius of target area in meters
-rounds: Number - (Optional, default 10) number of rounds to be fired
-delay: Array or Number - (Optional, default 1) delay between rounds
-conditionEnd: Code - (Optional, default { false }) Condition to end bombardment before all rounds are fired``
-safezone: Number - (Optional, default 0) Safezone radius - minimal distance from the target position where shells may be directed at
-alt: Number - (Optional, default 2000) Altitude where the shell will be created
-speed: Number - (Optional, default 150) Descending velocity, in m/s. Default is 150, if you use flare as ammo, set it to lower value (1-5) to let it fall down slowly
+_position: [Array] - Example: _pos = (getpos _this);
+_radius: Number - Radius of the Firing area in Meters.
+_amount: Number - Number of munitions fired.
 ```
 
 _EXAMPLES_
 ```sqf
-CODE: [target, "OPTRE_FC_HeavyPlasma_Bolt_AAG", radius, rounds, delay, conditionEnd, safezone, alt, speed] spawn BIS_fnc_fireSupportVirtual;
+CODE:
+[_position,_Radius,_Amount] call PHAN_ScifiSupportPlus_fnc_COV_NeedleStorm;
+
+Example: 
+_position = (getpos _MissionplacedOBJ);
+[_position,50,75] call PHAN_ScifiSupportPlus_fnc_COV_NeedleStorm;	
 ```
 
+### Plasma Lance Strike
+_SYNTAX_
 ```sqf
-EXAMPLE: [MissionPlacedOBJ, "OPTRE_FC_HeavyPlasma_Bolt_AAG", 250, 200, 0.1, {false}, 0, 2000, 500] spawn BIS_fnc_fireSupportVirtual;
+_position: [Array] - Example: _pos = (getpos _this);
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position] call PHAN_ScifiSupportPlus_fnc_COV_PlasmaLanceStrike;
+
+Example: 
+_position = (getpos _MissionplacedOBJ);
+[_position] call PHAN_ScifiSupportPlus_fnc_COV_PlasmaLanceStrike;
+```
+
+### Plasma Torpedo / Strike
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+_radius: Number - Radius of the Firing area in Meters.
+_amount: Number - Number of munitions fired.
+```
+
+_EXAMPLES_
+```sqf
+CODES:
+//Single Torpedo
+[_position] call PHAN_ScifiSupportPlus_fnc_COV_PlasmaTorpedo;
+//Torpedo Strike
+[_position, _radius, _Amount] call PHAN_ScifiSupportPlus_fnc_COV_PlasmaTorpedoStrike;
+
+Example:
+//Single Torpedo
+_position = (getpos _MissionplacedOBJ);
+[_position] call PHAN_ScifiSupportPlus_fnc_COV_PlasmaTorpedo;
+
+//Torpedo Strike
+_position = (getpos _MissionplacedOBJ);
+[_position, 50, 10] call PHAN_ScifiSupportPlus_fnc_COV_PlasmaTorpedoStrike;
+```
+
+### Plasma Bomb
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+_radius: Number - Radius of the explosion in Meters.
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position, _radius] call PHAN_ScifiSupportPlus_fnc_COV_PlasmaBomb;
+
+Example:
+_position = (getpos _MissionplacedOBJ);
+[_position, 50] call PHAN_ScifiSupportPlus_fnc_COV_PlasmaBomb;
+```
+### Light drop pod
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+_dropside: Argument - The side the dropped units will be on, Example: west, east or resistance;
+_selection: Value - What type of Units to spawn.
+> 0 is Minor elite
+> 1 is Major elite
+> 2 is Spec Ops elite
+> 3 is Field Marshal elite
+> 4 is Ultra elite
+> 5 is Zealot elite
+> 6 is Honor Guard elite
+> 7 is WBK: HALO elites
+> 8 is Sword Elite (IMS)
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position, _dropside,_selection] call PHAN_ScifiSupportPlus_fnc_COV_LightDropPod;
+
+Example: 
+_position = (getpos _MissionplacedOBJ);
+[_position, east,8] call PHAN_ScifiSupportPlus_fnc_COV_LightDropPod;
+```
+### Heavy drop pod
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+_dropside: Argument - The side the dropped units will be on, Example: west, east or resistance;
+_selection: Value - What type of Units to spawn.
+> 0 is Elites
+> 1 is Jackals
+> 2 is Grunts
+> 3 is WBK: HALO
+> 4 is Mixed
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position, _dropside,_selection] call PHAN_ScifiSupportPlus_fnc_COV_HeavyDropPod;
+
+Example: 
+_position = (getpos _MissionplacedOBJ);
+[_position, east,4] call PHAN_ScifiSupportPlus_fnc_COV_HeavyDropPod;
+```
+### Hunter drop pod
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+_dropside: Argument - The side the dropped units will be on, Example: west, east or resistance;
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position, _dropside] call PHAN_ScifiSupportPlus_fnc_COV_HunterDropPod;
+
+Example: 
+_position = (getpos _MissionplacedOBJ);
+[_position, east] call PHAN_ScifiSupportPlus_fnc_COV_HunterDropPod;
+```
+### Structural Reinforcement
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+_StructureToDrop: Classname (str) - classname of the Structure you want to use.
+_sidetodrop: Argument - The side the dropped units will be on, Example: west, east or resistance;
+_Structure_direction: Number - uses Compass bearings, see: [0, 45, 90, 135, 180, 225, 270, 315];
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position, _StructureToDrop,_sidetodrop,_Structure_direction] call PHAN_ScifiSupportPlus_fnc_COV_StructuralReinforcement;
+
+Example: 
+_position = (getpos _MissionplacedOBJ);
+[_position,"OPTRE_FC_Watchtower",east,45] call PHAN_ScifiSupportPlus_fnc_COV_StructuralReinforcement;
+```
+### Spirit vehicle drop
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+_Aircraft: Classname (str) - classname of the aircraft you want to use.
+_dropvehicle: Classname (str) - classname of the vehicle you want to drop in.
+_addcrew: Boolean - IF true, Crew/units will be added to the dropped vehicle.
+_InsertDistance: Value - Distance in meters for how far away the aircraft will spawn.
+_Ship_direction: Number - uses Compass bearings, see: [0, 45, 90, 135, 180, 225, 270, 315];
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position,_Aircraft,_dropvehicle,_addcrew,_InsertDistance,_Ship_direction] call PHAN_ScifiSupportPlus_fnc_COV_SpiritVehicleDrop;
+
+Example: 
+_position = (getpos _MissionplacedOBJ);
+[_position,"OPTRE_FC_Spirit","OPTRE_FC_Ghost",true,2000,45] call PHAN_ScifiSupportPlus_fnc_COV_SpiritVehicleDrop;
+```
+### Glassing Strike
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+_Ship_direction: Number - uses Compass bearings, see: [0, 45, 90, 135, 180, 225, 270, 315];
+_destructionradius: Value - Radius of entire glassed area in meters, buildings get damaged.
+_Killradius: Value - Units/Buildings area in merters that will be completely vaporized!
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position,_Ship_direction,_destructionradius,_Killradius] call PHAN_ScifiSupportPlus_fnc_COV_GlassingStrike;
+
+Example: 
+_position = (getpos _MissionplacedOBJ);
+[_position,_Ship_direction,1000,500] call PHAN_ScifiSupportPlus_fnc_COV_GlassingStrike;
 ```
 
 ## Flood
