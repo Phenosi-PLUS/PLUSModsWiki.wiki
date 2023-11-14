@@ -38,7 +38,7 @@ _object = _MissionplacedOBJ;
 ### Select Ship
 _SYNTAX_
 ```sqf
-Object: Argument - Reference to the ship that needs to jump out.
+Object: Argument - Reference to the ship that needs to be selected.
 ```
 
 _EXAMPLES_
