@@ -1,4 +1,100 @@
 # Functions
+## Capital Ships and FTL
+### Jump Ship in
+_SYNTAX_
+```sqf
+_ship: Classname - classname of the ship you want to jump in.
+_position: [Array] format [PositionAGLS] - Example: _pos = (getpos _this);
+_altitude: Number - (default 750)
+_direction: Number - uses compass bearings, see: [0, 45, 90, 135, 180, 225, 270, 315];
+_driftDistance: Number - (default 1000) How long the ship will drift forward to reach it's destination after the initial jump.
+_driftTime: Number - (default 10) For how long the ship will drift forward.
+```
+
+_EXAMPLES_
+```sqf
+CODE: [_ship, _position, _altitude, _direction, _driftDistance, _driftTime] call PHAN_ScifiSupportPlus_fnc_FTL_JumpShipIn;
+
+Example: 
+_position (getpos _MissionplacedOBJ);
+["COV_CCS", _position, 750, 45, 1000, 10] call PHAN_ScifiSupportPlus_fnc_FTL_JumpShipIn;
+```
+
+### Jump Ship Out
+_SYNTAX_
+```sqf
+Object: Argument - Reference to the ship that needs to jump out.
+```
+
+_EXAMPLES_
+```sqf
+CODE: [_object] call PHAN_ScifiSupportPlus_fnc_FTL_JumpShipOut;
+
+Example: 
+_object = _MissionplacedOBJ;
+[_object] call PHAN_ScifiSupportPlus_fnc_FTL_JumpShipOut;
+```
+
+### Select Ship
+_SYNTAX_
+```sqf
+Object: Argument - Reference to the ship that needs to jump out.
+```
+
+_EXAMPLES_
+```sqf
+CODE: [_object] call PHAN_ScifiSupportPlus_fnc_selectShip
+
+Example: 
+_object = _MissionplacedOBJ;
+[_object] call PHAN_ScifiSupportPlus_fnc_selectShip
+```
+
+### Move Ship
+_SYNTAX_
+```sqf
+_ship : Argument - References the ship selected with PHAN_ScifiSupportPlus_fnc_selectShip.
+_position: [Array] format [PositionAGLS] - Example: _pos = (getpos _this);
+_turnDuration: : Number (Default: 5)
+_moveDuration: : Number (Default: 10)
+_altitude: Number (There is no default as it depends on the height you set for you own ship earlier)
+```
+
+_EXAMPLES_
+```sqf
+CODE: [_object] call PHAN_ScifiSupportPlus_fnc_selectShip
+
+Example: 
+_object = _MissionplacedOBJ;
+[_object] call PHAN_ScifiSupportPlus_fnc_selectShip
+```
+
+### Crash Ship
+_SYNTAX_
+```sqf
+_ship : Argument - References the ship selected with PHAN_ScifiSupportPlus_fnc_selectShip.
+_position: [Array] format [PositionAGLS] - Example: _pos = (getpos _this);
+_duration: Number (Default: 10)] - Duration of the crash.
+_radius: Number (Default: 250) - Radius [m]
+_rate: Number (Default: 10) - Destroyed objects per second
+_colorCorrection: Boolean (Default: False) - Enable Nuke color correction.
+```
+
+_EXAMPLES_
+```sqf
+CODE: [_ship, (AGLToASL _position), _duration, _radius, _rate, _colorCorrection] call PHAN_ScifiSupportPlus_fnc_FTL_CrashShip;
+
+Full Example:
+// Select the ship.
+[_MissionplacedShip] call PHAN_ScifiSupportPlus_fnc_selectShip;
+_ship = missionNamespace getVariable "PHAN_ScifiSupportPlus_selectedShip";
+
+// Get the position of the crash.
+_position = (getpos _MissionplacedOBJ);
+
+//Run the Crash function.
+[_ship, (AGLToASL _position), 20, 250, 10, false] call PHAN_ScifiSupportPlus_fnc_FTL_CrashShip;
+```
 
 ## Covenant
 ### Plasma Mortar / Storm
