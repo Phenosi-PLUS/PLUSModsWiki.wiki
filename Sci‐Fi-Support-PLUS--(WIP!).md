@@ -493,7 +493,7 @@ CODE:
 
 Example: 
 _position = (getpos _MissionplacedOBJ);
-[_position,_Ship_direction,1000,500] call PHAN_ScifiSupportPlus_fnc_COV_GlassingStrike;
+[_position,45,1000,500] call PHAN_ScifiSupportPlus_fnc_COV_GlassingStrike;
 ```
 
 ## Flood
