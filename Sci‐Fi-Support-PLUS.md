@@ -232,7 +232,7 @@ CODE:
 
 Example: 
 _position = (getpos _MissionplacedOBJ);
-[_position,west,1] call PHAN_ScifiSupportPlus_fnc_OPTRE_SquadDropPod;
+[_position,[west],1] call PHAN_ScifiSupportPlus_fnc_OPTRE_SquadDropPod;
 ```
 ### Pelican Vehicle Drop
 _SYNTAX_
@@ -448,7 +448,7 @@ CODE:
 
 Example: 
 _position = (getpos _MissionplacedOBJ);
-[_position, east,4] call PHAN_ScifiSupportPlus_fnc_COV_HeavyDropPod;
+[_position, [east],4] call PHAN_ScifiSupportPlus_fnc_COV_HeavyDropPod;
 ```
 ### Hunter drop pod
 _SYNTAX_
@@ -482,7 +482,7 @@ CODE:
 
 Example: 
 _position = (getpos _MissionplacedOBJ);
-[_position,"OPTRE_FC_Watchtower",east,45] call PHAN_ScifiSupportPlus_fnc_COV_StructuralReinforcement;
+[_position,"OPTRE_FC_Watchtower",[east],45] call PHAN_ScifiSupportPlus_fnc_COV_StructuralReinforcement;
 ```
 ### Spirit vehicle drop
 _SYNTAX_
@@ -545,7 +545,7 @@ CODE:
 
 Example: 
 _position = (getpos _MissionplacedOBJ);
-[_position,east,0,false] call PHAN_ScifiSupportPlus_fnc_Flood_DispersalPod;
+[_position,[east],0,false] call PHAN_ScifiSupportPlus_fnc_Flood_DispersalPod;
 ```
 
 ## Star Wars
@@ -612,7 +612,7 @@ CODE:
 
 Example: 
 _position = (getpos _MissionplacedOBJ);
-[_position,east,3,false] call PHAN_ScifiSupportPlus_fnc_SW_DroidDispenser;
+[_position,[east],3,false] call PHAN_ScifiSupportPlus_fnc_SW_DroidDispenser;
 ```
 
 ### Ion Cannon
@@ -1026,7 +1026,7 @@ CODE:
 
 Example: 
 _position = (getpos _MissionplacedOBJ);
-[_position,east,0] call PHAN_ScifiSupportPlus_fnc_WH40K_Ork_Rokk;
+[_position,[east],0] call PHAN_ScifiSupportPlus_fnc_WH40K_Ork_Rokk;
 ```
 
 ### Stompa Rocket
@@ -1123,5 +1123,5 @@ CODE:
 
 Example: 
 _position = (getpos _MissionplacedOBJ);
-[_position,resistance] call PHAN_ScifiSupportPlus_fnc_Hl2_HeadCrab_Canister;
+[_position,[resistance]] call PHAN_ScifiSupportPlus_fnc_Hl2_HeadCrab_Canister;
 ```
