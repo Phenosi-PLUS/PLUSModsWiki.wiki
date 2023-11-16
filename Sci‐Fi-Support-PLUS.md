@@ -53,7 +53,7 @@ _object = _MissionplacedOBJ;
 ### Move Ship
 _SYNTAX_
 ```sqf
-_ship : Argument - References the ship selected with PHAN_ScifiSupportPlus_fnc_selectShip.
+_ship : Argument - References the ship previously selected with the function: [_object] call PHAN_ScifiSupportPlus_fnc_selectShip;
 _position: [Array] format [PositionAGLS] - Example: _pos = (getpos _this);
 _turnDuration: : Number (Default: 5)
 _moveDuration: : Number (Default: 10)
@@ -69,7 +69,7 @@ Example:
 [_MissionplacedShip] call PHAN_ScifiSupportPlus_fnc_selectShip;
 _ship = missionNamespace getVariable "PHAN_ScifiSupportPlus_selectedShip";
 
-// Get the position of the crash.
+// Get the position of the where you want the ship to move.
 _position = (getpos _MissionplacedOBJ);
 
 //Run the move function.
@@ -113,7 +113,7 @@ _position: [Array] format [PositionAGLS] - Example: _pos = (getpos _this);
 _height: Number - (default 200) This Will not take effect if set to '0', if set to '0', the "pod" is spawned on ground instantly.
 _addAmmo: Boolean - IF true,Add Ammo based on players present in the mission
 _AddMedicalitems: Boolean - IF true, Add Medical Items based on players present in the mission
-_Addexplosives: Boolean - Add Explosives (includes Rockets!) based on players present in the mission
+_Addexplosives: Boolean - IF true, Add Explosives (includes Rockets!) based on players present in the mission
 _RemoveGrenades: Boolean - IF true, Remove Grenades to ensure there are no Bad Grenade incidents!
 _podtype: Classname (str) - classname of the "pod" you want to drop.
 Classname Examples:
@@ -535,7 +535,7 @@ _selection: Value - What type of Units to spawn.
 > 2 is Infection forms
 > 3 is Flood Carriers
 > 4 is Mixed Flood
-_linger: Boolean (Default: False) - Enable Nuke color correction.
+_linger: Boolean (Default: False) - The pod will stay and spawn units until destroyed.
 ```
 
 _EXAMPLES_
@@ -549,7 +549,151 @@ _position = (getpos _MissionplacedOBJ);
 ```
 
 ## Star Wars
-### WIP
+### LAAT/C vehicle drop
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+_Aircraft: Classname (str) - classname of the aircraft you want to use.
+_dropvehicle: Classname (str) - classname of the vehicle you want to drop in.
+_addcrew: Boolean - IF true, Crew/units will be added to the dropped vehicle.
+_InsertDistance: Value - Distance in meters for how far away the aircraft will spawn.
+_Ship_direction: Number - uses Compass bearings, see: [0, 45, 90, 135, 180, 225, 270, 315];
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position, _Aircraft,_dropvehicle,_addcrew,_InsertDistance,_Ship_direction] call PHAN_ScifiSupportPlus_fnc_SW_LAATcVehicleDrop;
+
+Example: 
+_position = (getpos _MissionplacedOBJ);
+[_position,"lsd_heli_laatc","3AS_Saber_M1",true,2000,45] call PHAN_ScifiSupportPlus_fnc_SW_LAATcVehicleDrop;
+```
+
+### HMP vehicle drop
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+_Aircraft: Classname (str) - classname of the aircraft you want to use.
+_dropvehicle: Classname (str) - classname of the vehicle you want to drop in.
+_addcrew: Boolean - IF true, Crew/units will be added to the dropped vehicle.
+_InsertDistance: Value - Distance in meters for how far away the aircraft will spawn.
+_Ship_direction: Number - uses Compass bearings, see: [0, 45, 90, 135, 180, 225, 270, 315];
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position, _Aircraft,_dropvehicle,_addcrew,_InsertDistance,_Ship_direction] call PHAN_ScifiSupportPlus_fnc_SW_LAATcVehicleDrop;
+
+Example: 
+_position = (getpos _MissionplacedOBJ);
+[_position,"3AS_HMP_Transport","3AS_AAT",true,2000,45] call PHAN_ScifiSupportPlus_fnc_SW_LAATcVehicleDrop;
+```
+
+### Droid Dispenser (CIS)
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+_dropside: Argument - The side the dropped units will be on, Example: west, east or resistance;
+_selection: Value - What type of Units to spawn.
+> 0 is Basic droids
+> 1 is Geonosis Camo
+> 2 is Training
+> 3 is WBK: Droids
+> 4 is Mixed
+_linger: Boolean (Default: False) - The pod will stay and spawn units until destroyed.
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position,_dropside,_selection,_linger] call PHAN_ScifiSupportPlus_fnc_SW_DroidDispenser;
+
+Example: 
+_position = (getpos _MissionplacedOBJ);
+[_position,east,3,false] call PHAN_ScifiSupportPlus_fnc_SW_DroidDispenser;
+```
+
+### Ion Cannon
+
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position] call PHAN_ScifiSupportPlus_fnc_SW_IonCannon;
+
+Example:
+_position = (getpos _MissionplacedOBJ);
+[_position] call PHAN_ScifiSupportPlus_fnc_SW_IonCannon;
+```
+
+### Turbo Laser (or Volley)
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+_radius: Number - Radius of the Firing area in Meters.
+_amount: Number - Number of munitions fired.
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+//single Turbo Laser
+[_position] call PHAN_ScifiSupportPlus_fnc_SW_TurboLaser;
+//Volley of Turbo Lasers
+[_position,_Radius,_Amount] call PHAN_ScifiSupportPlus_fnc_SW_TurboLaserVolley;
+
+Example: 
+//single Turbo Laser
+_position = (getpos _MissionplacedOBJ);
+[_position] call PHAN_ScifiSupportPlus_fnc_SW_TurboLaser;
+
+//Volley of Turbo Lasers
+_position = (getpos _MissionplacedOBJ);
+[_position,100,3] call PHAN_ScifiSupportPlus_fnc_SW_TurboLaserVolley;
+```
+
+### Blaster Volley
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+_radius: Number - Radius of the Firing area in Meters.
+_amount: Number - Number of munitions fired.
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+//HE Blaster Volley (Blue)
+[_position, _radius,_amount] call PHAN_ScifiSupportPlus_fnc_SW_BlasterVolley_Blue_HE;
+//Blaster Volley (Red)
+[_position, _radius,_amount] call PHAN_ScifiSupportPlus_fnc_SW_BlasterVolley_Blue;
+
+//HE Blaster Volley (Red)
+[_position, _radius,_amount] call PHAN_ScifiSupportPlus_fnc_SW_BlasterVolley_Red_HE;
+//Blaster Volley (Red)
+[_position, _radius,_amount] call PHAN_ScifiSupportPlus_fnc_SW_BlasterVolley_Red;
+
+Example: 
+//HE Blaster Volley (Blue)
+_position = (getpos _MissionplacedOBJ);
+[_position, _radius,_amount] call PHAN_ScifiSupportPlus_fnc_SW_BlasterVolley_Blue_HE;
+//Blaster Volley (Red)
+_position = (getpos _MissionplacedOBJ);
+[_position, _radius,_amount] call PHAN_ScifiSupportPlus_fnc_SW_BlasterVolley_Blue;
+
+//HE Blaster Volley (Red)
+_position = (getpos _MissionplacedOBJ);
+[_position, _radius,_amount] call PHAN_ScifiSupportPlus_fnc_SW_BlasterVolley_Red_HE;
+//Blaster Volley (Red)
+_position = (getpos _MissionplacedOBJ);
+[_position, _radius,_amount] call PHAN_ScifiSupportPlus_fnc_SW_BlasterVolley_Red;
+```
 
 ## Warhammer 40K
 ### Orbital Imperial Knight deployment
