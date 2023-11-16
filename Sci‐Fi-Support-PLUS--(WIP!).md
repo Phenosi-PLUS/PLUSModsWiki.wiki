@@ -103,7 +103,7 @@ _position = (getpos _MissionplacedOBJ);
 [_ship, (AGLToASL _position), 20, 250, 10, false] call PHAN_ScifiSupportPlus_fnc_FTL_CrashShip;
 ```
 ## Resupply Pods
-### Resupply for Pods for every theme.
+### Resupply Pods for every theme.
 
 Sci-fi PLUS Resupply system - Will spawn a pod in the sky or on the ground with an ammo, medical and explosive/rockets resupply for one squad (max ~16 players), All the items are based on players in the mission and what they are currently using.
  
@@ -128,7 +128,7 @@ CODE: [_position, _height, _addammo, _AddMedicalitems, _Addexplosives, _RemoveGr
 
 Example: 
 _position = (getpos _MissionplacedOBJ);
-// [_position, 200, true, true, true, false, "COV_Supply_Pod_CLOSED", allplayers] call PHAN_ScifiSupportPlus_fnc_Resupply_Pod;
+[_position, 200, true, true, true, false, "COV_Supply_Pod_CLOSED", allplayers] call PHAN_ScifiSupportPlus_fnc_Resupply_Pod;
 ```
 
 ## UNSC
@@ -524,107 +524,460 @@ _position = (getpos _MissionplacedOBJ);
 ```
 
 ## Flood
-### WIP
+### Dispersal pod
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+_dropside: Argument - The side the dropped units will be on, Example: west, east or resistance;
+_selection: Value - What type of Units to spawn.
+> 0 is Human Flood
+> 1 is Covenant Flood
+> 2 is Infection forms
+> 3 is Flood Carriers
+> 4 is Mixed Flood
+_linger: Boolean (Default: False) - Enable Nuke color correction.
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position,_dropside,_selection,_linger] call PHAN_ScifiSupportPlus_fnc_Flood_DispersalPod;
+
+Example: 
+_position = (getpos _MissionplacedOBJ);
+[_position,east,0,false] call PHAN_ScifiSupportPlus_fnc_Flood_DispersalPod;
+```
 
 ## Star Wars
 ### WIP
 
 ## Warhammer 40K
+### Orbital Imperial Knight deployment
+
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+_KnightToDrop: Classname - Classname of the Imperial knight you want to drop.
+_AddCrewToggle: Boolean (Default: False) - NOT USED ATM, LEAVE FALSE!
+_ActivedAi: Boolean (Default: true) - Runs webknight's code to start the knight once dropped.
+_WeaponSelection: Value - What type of Units to spawn.
+> 0 is BattleCanon (Default!)
+> 1 is Gatling Cannon
+> 2 is Plasma Decemator
+> 3 is Thermal Lance
+> 4 is Volcano Cannon
+> 5 is Big Dakka (Ork)
+```
+
+_EXAMPLES_
+```sqf
+CODE: [_position, _KnightToDrop,_AddCrewToggle,_ActivedAi,_WeaponSelection] call PHAN_ScifiSupportPlus_fnc_WH40K_OrbitalImperialKnightDeployment;
+```
+
+```sqf
+EXAMPLE: 
+_position = (getpos _MissionplacedOBJ);
+[_position,"WBK_ImperialKnight_Dreadblade",false,true,0] call PHAN_ScifiSupportPlus_fnc_WH40K_OrbitalImperialKnightDeployment;
+```
+
+### Bolter Storm
+
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+_radius: Number - Radius of the Firing area in Meters.
+_amount: Number - Number of munitions fired.
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position,_Radius,_Amount] call PHAN_ScifiSupportPlus_fnc_WH40K_BolterStorm;
+```
+
+```sqf
+EXAMPLE: 
+_position = (getpos _MissionplacedOBJ);
+[_position,25,100] call PHAN_ScifiSupportPlus_fnc_WH40K_BolterStorm;
+```
 ### Stormshard Mortar Strike
-_SYNTAX_
 
+_SYNTAX_
 ```sqf
-target: [Position], [Object] or [String] - Target position, can be object, position or marker name
-ammo: String - we use "TIOW_StormShard_Round".
-radius: Number - (Optional, default 100) radius of target area in meters
-rounds: Number - (Optional, default 10) number of rounds to be fired
-delay: Array or Number - (Optional, default 1) delay between rounds
-conditionEnd: Code - (Optional, default { false }) Condition to end bombardment before all rounds are fired``
-safezone: Number - (Optional, default 0) Safezone radius - minimal distance from the target position where shells may be directed at
-alt: Number - (Optional, default 2000) Altitude where the shell will be created
-speed: Number - (Optional, default 150) Descending velocity, in m/s. Default is 150, if you use flare as ammo, set it to lower value (1-5) to let it fall down slowly
+_position: [Array] - Example: _pos = (getpos _this);
+_radius: Number - Radius of the Firing area in Meters.
+_amount: Number - Number of munitions fired.
 ```
 
 _EXAMPLES_
 ```sqf
-CODE: [target, "TIOW_StormShard_Round", radius, rounds, delay, conditionEnd, safezone, alt, speed] spawn BIS_fnc_fireSupportVirtual;
+CODE:
+[_position,_Radius,_Amount] call PHAN_ScifiSupportPlus_fnc_WH40K_StormshardMortarStrike;
 ```
 
 ```sqf
-EXAMPLE: [MissionPlacedOBJ, "TIOW_StormShard_Round", 250, 1, 1, {false}, 0, 2000, 150] spawn BIS_fnc_fireSupportVirtual;
+EXAMPLE: 
+_position = (getpos _MissionplacedOBJ);
+[_position,50,1] call PHAN_ScifiSupportPlus_fnc_WH40K_StormshardMortarStrike;
 ```
-
 ### Hydra Storm
-_SYNTAX_
 
+_SYNTAX_
 ```sqf
-target: [Position], [Object] or [String] - Target position, can be object, position or marker name
-ammo: String - we use "TIOW_HydraCannon_Rnd".
-radius: Number - (Optional, default 100) radius of target area in meters
-rounds: Number - (Optional, default 10) number of rounds to be fired
-delay: Array or Number - (Optional, default 1) delay between rounds
-conditionEnd: Code - (Optional, default { false }) Condition to end bombardment before all rounds are fired``
-safezone: Number - (Optional, default 0) Safezone radius - minimal distance from the target position where shells may be directed at
-alt: Number - (Optional, default 2000) Altitude where the shell will be created
-speed: Number - (Optional, default 150) Descending velocity, in m/s. Default is 150, if you use flare as ammo, set it to lower value (1-5) to let it fall down slowly
+_position: [Array] - Example: _pos = (getpos _this);
+_radius: Number - Radius of the Firing area in Meters.
+_amount: Number - Number of munitions fired.
 ```
 
 _EXAMPLES_
 ```sqf
-CODE: [target, "TIOW_HydraCannon_Rnd", radius, rounds, delay, conditionEnd, safezone, alt, speed] spawn BIS_fnc_fireSupportVirtual;
+CODE:
+[_position,_Radius,_Amount] call PHAN_ScifiSupportPlus_fnc_WH40K_HydraStorm;
 ```
 
 ```sqf
-EXAMPLE: [MissionPlacedOBJ, "TIOW_HydraCannon_Rnd", 100, 100, 0.1, {false}, 0, 2000, 500] spawn BIS_fnc_fireSupportVirtual;
+EXAMPLE: 
+_position = (getpos _MissionplacedOBJ);
+[_position,100,100] call PHAN_ScifiSupportPlus_fnc_WH40K_HydraStorm;
 ```
 
 ### Punisher Volley
-_SYNTAX_
 
+_SYNTAX_
 ```sqf
-target: [Position], [Object] or [String] - Target position, can be object, position or marker name
-ammo: String - we use "TIOW_HydraCannon_Rnd".
-radius: Number - (Optional, default 100) radius of target area in meters
-rounds: Number - (Optional, default 10) number of rounds to be fired
-delay: Array or Number - (Optional, default 1) delay between rounds
-conditionEnd: Code - (Optional, default { false }) Condition to end bombardment before all rounds are fired``
-safezone: Number - (Optional, default 0) Safezone radius - minimal distance from the target position where shells may be directed at
-alt: Number - (Optional, default 2000) Altitude where the shell will be created
-speed: Number - (Optional, default 150) Descending velocity, in m/s. Default is 150, if you use flare as ammo, set it to lower value (1-5) to let it fall down slowly
+_position: [Array] - Example: _pos = (getpos _this);
+_radius: Number - Radius of the Firing area in Meters.
+_amount: Number - Number of munitions fired.
 ```
 
 _EXAMPLES_
 ```sqf
-CODE: [target, "TIOW_HydraCannon_Rnd", radius, rounds, delay, conditionEnd, safezone, alt, speed] spawn BIS_fnc_fireSupportVirtual;
+CODE:
+[_position,_Radius,_Amount] call PHAN_ScifiSupportPlus_fnc_WH40K_PunisherVolley;
 ```
 
 ```sqf
-EXAMPLE: [MissionPlacedOBJ, "TIOW_PunisherGatlingCannon_Rnd", 100, 100, 0.05, {false}, 0, 2000, 500] spawn BIS_fnc_fireSupportVirtual;
+EXAMPLE: 
+_position = (getpos _MissionplacedOBJ);
+[_position,100,100] call PHAN_ScifiSupportPlus_fnc_WH40K_PunisherVolley;
+```
+
+### Demolisher Strike
+
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+_radius: Number - Radius of the Firing area in Meters.
+_amount: Number - Number of munitions fired.
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position,_Radius,_Amount] call PHAN_ScifiSupportPlus_fnc_WH40K_DemolisherStrike;
+```
+
+```sqf
+EXAMPLE: 
+_position = (getpos _MissionplacedOBJ);
+[_position,100,100] call PHAN_ScifiSupportPlus_fnc_WH40K_DemolisherStrike;
+```
+### Autocannon Volley
+
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+_radius: Number - Radius of the Firing area in Meters.
+_amount: Number - Number of munitions fired.
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position,_Radius,_Amount] call PHAN_ScifiSupportPlus_fnc_WH40K_AutocannonVolley;
+```
+
+```sqf
+EXAMPLE: 
+_position = (getpos _MissionplacedOBJ);
+[_position,25,100] call PHAN_ScifiSupportPlus_fnc_WH40K_AutocannonVolley;
 ```
 
 ### Plasma Strike
-_SYNTAX_
 
+_SYNTAX_
 ```sqf
-target: [Position], [Object] or [String] - Target position, can be object, position or marker name
-ammo: String - we use "TIOW_IG_PlasmaCannon_Rnd".
-radius: Number - (Optional, default 100) radius of target area in meters
-rounds: Number - (Optional, default 10) number of rounds to be fired
-delay: Array or Number - (Optional, default 1) delay between rounds
-conditionEnd: Code - (Optional, default { false }) Condition to end bombardment before all rounds are fired``
-safezone: Number - (Optional, default 0) Safezone radius - minimal distance from the target position where shells may be directed at
-alt: Number - (Optional, default 2000) Altitude where the shell will be created
-speed: Number - (Optional, default 150) Descending velocity, in m/s. Default is 150, if you use flare as ammo, set it to lower value (1-5) to let it fall down slowly
+_position: [Array] - Example: _pos = (getpos _this);
+_radius: Number - Radius of the Firing area in Meters.
+_amount: Number - Number of munitions fired.
 ```
 
 _EXAMPLES_
 ```sqf
-CODE: [target, "TIOW_IG_PlasmaCannon_Rnd", radius, rounds, delay, conditionEnd, safezone, alt, speed] spawn BIS_fnc_fireSupportVirtual;
+CODE:
+[_position,_Radius,_Amount] call PHAN_ScifiSupportPlus_fnc_WH40K_PlasmaStrike;
 ```
 
 ```sqf
-EXAMPLE: [MissionPlacedOBJ, "TIOW_IG_PlasmaCannon_Rnd", 100, 1, 1, {false}, 0, 1500, 150] spawn BIS_fnc_fireSupportVirtual;
+EXAMPLE: 
+_position = (getpos _MissionplacedOBJ);
+[_position,25,1] call PHAN_ScifiSupportPlus_fnc_WH40K_PlasmaStrike;
+```
+
+### Titan Plasma Strike (Big)
+
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+_radius: Number - Radius of the Firing area in Meters.
+_amount: Number - Number of munitions fired.
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position,_Radius,_Amount] call PHAN_ScifiSupportPlus_fnc_WH40K_BigPlasmaStrike;
+```
+
+```sqf
+EXAMPLE: 
+_position = (getpos _MissionplacedOBJ);
+[_position,25,1] call PHAN_ScifiSupportPlus_fnc_WH40K_BigPlasmaStrike;
+```
+
+### Plasma Bomb
+
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+_radius: Number - Radius of the Firing area in Meters.
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position,_radius] call PHAN_ScifiSupportPlus_fnc_WH40K_PlasmaBomb;
+```
+
+```sqf
+EXAMPLE: 
+_position = (getpos _MissionplacedOBJ);
+[_position,50] call PHAN_ScifiSupportPlus_fnc_WH40K_PlasmaBomb;
+```
+
+### 500lb Bomb
+
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position] call PHAN_ScifiSupportPlus_fnc_WH40K_500lb_Bomb;
+```
+
+```sqf
+EXAMPLE: 
+_position = (getpos _MissionplacedOBJ);
+[_position] call PHAN_ScifiSupportPlus_fnc_WH40K_500lb_Bomb;
+```
+
+### 1000lb Bomb
+
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position] call PHAN_ScifiSupportPlus_fnc_WH40K_1000lb_Bomb;
+```
+
+```sqf
+EXAMPLE: 
+_position = (getpos _MissionplacedOBJ);
+[_position] call PHAN_ScifiSupportPlus_fnc_WH40K_1000lb_Bomb;
+```
+
+### Hellstrike missile
+
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position] call PHAN_ScifiSupportPlus_fnc_WH40K_HellstrikeMissile;
+```
+
+```sqf
+EXAMPLE: 
+_position = (getpos _MissionplacedOBJ);
+[_position] call PHAN_ScifiSupportPlus_fnc_WH40K_HellstrikeMissile;
+```
+
+### Hellstrike missile barrage
+
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+_radius: Number - Radius of the Firing area in Meters.
+_amount: Number - Number of munitions fired.
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position,_radius,_amount] call PHAN_ScifiSupportPlus_fnc_WH40K_HellstrikeMissileBarrage;
+```
+
+```sqf
+EXAMPLE: 
+_position = (getpos _MissionplacedOBJ);
+[_position,50,10] call PHAN_ScifiSupportPlus_fnc_WH40K_HellstrikeMissileBarrage;
+```
+
+### Lance Strike
+
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position] call PHAN_ScifiSupportPlus_fnc_WH40K_LanceStrike;
+```
+
+```sqf
+EXAMPLE: 
+_position = (getpos _MissionplacedOBJ);
+[_position] call PHAN_ScifiSupportPlus_fnc_WH40K_LanceStrike;
+```
+
+### Ork Rokk (drop Pod)
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+_dropside: Argument - The side the dropped units will be on, Example: west, east or resistance;
+_selection: Value - What type of Units to spawn.
+> 0 is Bad Moons
+> 1 is Death Skulls
+> 2 is Blood Axes
+> 3 is Evil Sunz
+> 4 is Freebooterz (unmarked)
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position,_dropside,_selection] call PHAN_ScifiSupportPlus_fnc_WH40K_Ork_Rokk;
+
+Example: 
+_position = (getpos _MissionplacedOBJ);
+[_position,east,0] call PHAN_ScifiSupportPlus_fnc_WH40K_Ork_Rokk;
+```
+
+### Stompa Rocket
+
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position] call PHAN_ScifiSupportPlus_fnc_WH40K_Ork_Stompa_Rocket;
+```
+
+```sqf
+EXAMPLE: 
+_position = (getpos _MissionplacedOBJ);
+[_position] call PHAN_ScifiSupportPlus_fnc_WH40K_Ork_Stompa_Rocket;
+```
+
+### Atmospheric Incinerator Torpedo
+
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+_radius: Number - Radius of the Firing area in Meters. Does it matter? It is BBQ time!
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position,_radius] call PHAN_ScifiSupportPlus_fnc_WH40K_AtmosphericIncineratorTorpedo;
+```
+
+```sqf
+EXAMPLE: 
+_position = (getpos _MissionplacedOBJ);
+[_position,6000] call PHAN_ScifiSupportPlus_fnc_WH40K_AtmosphericIncineratorTorpedo;
+```
+
+### Virus Bomb
+
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+_radius: Number - Radius of the Firing area in Meters. Does it matter?
+_VirusBombPhase2: Boolean - IF true, Enable to ignite to toxic gasses spread by the virus bomb, just to make sure everything is dead.
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position,_radius,_VirusBombPhase2] call PHAN_ScifiSupportPlus_fnc_WH40K_VirusBomb;
+```
+
+```sqf
+EXAMPLE: 
+_position = (getpos _MissionplacedOBJ);
+[_position,5000,false] call PHAN_ScifiSupportPlus_fnc_WH40K_VirusBomb;
+```
+
+### Structural Reinforcement
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+_StructureToDrop: Classname (str) - classname of the Structure you want to use.
+_sidetodrop: Argument - The side the dropped units will be on, Example: west, east or resistance;
+_Structure_direction: Number - uses Compass bearings, see: [0, 45, 90, 135, 180, 225, 270, 315];
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position,_StructureToDrop,_sidetodrop,_Structure_direction] call PHAN_ScifiSupportPlus_fnc_WH40K_StructuralReinforcement;
+
+Example: 
+_position = (getpos _MissionplacedOBJ);
+[_position,"TIOW_Skyshield",west,45] call PHAN_ScifiSupportPlus_fnc_WH40K_StructuralReinforcement;
 ```
 
 ## Half-life
-### WIP
+### HeadCrab Canister
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+_dropside: Argument - The side the dropped units will be on, Example: west, east or resistance;
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position,_dropside] call PHAN_ScifiSupportPlus_fnc_Hl2_HeadCrab_Canister;
+
+Example: 
+_position = (getpos _MissionplacedOBJ);
+[_position,resistance] call PHAN_ScifiSupportPlus_fnc_Hl2_HeadCrab_Canister;
+```
