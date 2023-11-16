@@ -102,7 +102,34 @@ _position = (getpos _MissionplacedOBJ);
 //Run the Crash function.
 [_ship, (AGLToASL _position), 20, 250, 10, false] call PHAN_ScifiSupportPlus_fnc_FTL_CrashShip;
 ```
+## Resupply Pods
+### Resupply for Pods for every theme.
 
+Sci-fi PLUS Resupply system - Will spawn a pod in the sky or on the ground with an ammo, medical and explosive/rockets resupply for one squad (max ~16 players), All the items are based on players in the mission and what they are currently using.
+ 
+_SYNTAX_
+```sqf
+_position: [Array] format [PositionAGLS] - Example: _pos = (getpos _this);
+_height: Number - (default 200) This Will not take effect if set to '0', if set to '0', the "pod" is spawned on ground instantly.
+_addAmmo: Boolean - IF true,Add Ammo based on players present in the mission
+_AddMedicalitems: Boolean - IF true, Add Medical Items based on players present in the mission
+_Addexplosives: Boolean - Add Explosives (includes Rockets!) based on players present in the mission
+_RemoveGrenades: Boolean - IF true, Remove Grenades to ensure there are no Bad Grenade incidents!
+_podtype: Classname (str) - classname of the "pod" you want to drop.
+Classname Examples:
+> For Covenant we use, "COV_Supply_Pod_CLOSED"
+> For UNSC/Innies we use "OPTRE_ammo_SupplyPod_Empty"
+_who: We basically only use 'allplayers' for this, we want to scan the gear of players after all.
+```
+
+_EXAMPLES_
+```sqf
+CODE: [_position, _height, _addammo, _AddMedicalitems, _Addexplosives, _RemoveGrenades, _podtype, _who] call PHAN_ScifiSupportPlus_fnc_Resupply_Pod;
+
+Example: 
+_position = (getpos _MissionplacedOBJ);
+// [_position, 200, true, true, true, false, "COV_Supply_Pod_CLOSED", allplayers] call PHAN_ScifiSupportPlus_fnc_Resupply_Pod;
+```
 
 ## UNSC
 ### Archer missile / Barrage
