@@ -270,7 +270,7 @@ CODE:
 
 Example: 
 _position = (getpos _MissionplacedOBJ);
-[_position,"land_OPTRE_GuardShack",west,45] call PHAN_ScifiSupportPlus_fnc_OPTRE_StructuralReinforcement;
+[_position,"land_OPTRE_GuardShack",[west],45] call PHAN_ScifiSupportPlus_fnc_OPTRE_StructuralReinforcement;
 ```
 ### Orbital Vehicle Deployment
 _SYNTAX_
@@ -426,7 +426,7 @@ CODE:
 
 Example: 
 _position = (getpos _MissionplacedOBJ);
-[_position, east,8] call PHAN_ScifiSupportPlus_fnc_COV_LightDropPod;
+[_position, [east],8] call PHAN_ScifiSupportPlus_fnc_COV_LightDropPod;
 ```
 ### Heavy drop pod
 _SYNTAX_
@@ -464,7 +464,7 @@ CODE:
 
 Example: 
 _position = (getpos _MissionplacedOBJ);
-[_position, east] call PHAN_ScifiSupportPlus_fnc_COV_HunterDropPod;
+[_position, [east]] call PHAN_ScifiSupportPlus_fnc_COV_HunterDropPod;
 ```
 ### Structural Reinforcement
 _SYNTAX_
@@ -1105,7 +1105,7 @@ CODE:
 
 Example: 
 _position = (getpos _MissionplacedOBJ);
-[_position,"TIOW_Skyshield",west,45] call PHAN_ScifiSupportPlus_fnc_WH40K_StructuralReinforcement;
+[_position,"TIOW_Skyshield",[west],45] call PHAN_ScifiSupportPlus_fnc_WH40K_StructuralReinforcement;
 ```
 
 ## Half-life
