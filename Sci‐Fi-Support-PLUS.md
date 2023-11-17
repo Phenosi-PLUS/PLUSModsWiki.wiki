@@ -6,7 +6,15 @@ _SYNTAX_
 _ship: Classname (str) - classname of the ship you want to jump in, example: "COV_CCS".
 _position: [Array] format [PositionAGLS] - Example: _pos = (getpos _this);
 _altitude: Number - (default 750)
-_direction: Number - uses compass bearings, see: [0, 45, 90, 135, 180, 225, 270, 315];
+_direction: Number - direction the ship comes in from, uses compass bearings, see:
+> 'N'- 0
+> 'NE'- 45
+> 'E'- 90 
+> 'SE'- 135
+> 'S'- 180
+> 'SW'- 225 
+> 'W'- 270
+> 'NW'- 315
 _driftDistance: Number - (default 1000) How long the ship will drift forward to reach it's destination after the initial jump.
 _driftTime: Number - (default 10) For how long the ship will drift forward.
 ```
@@ -242,7 +250,15 @@ _Aircraft: Classname (str) - classname of the aircraft you want to use, example:
 _dropvehicle: Classname (str) - classname of the vehicle you want to drop in, example: "OPTRE_M12_FAV".
 _addcrew: Boolean - IF true, Crew/units will be added to the dropped vehicle.
 _InsertDistance: Value - Distance in meters for how far away the aircraft will spawn.
-_Ship_direction: Number - uses Compass bearings, see: [0, 45, 90, 135, 180, 225, 270, 315];
+_direction: Number - direction the ship comes in from, uses compass bearings, see:
+> 'N'- 0
+> 'NE'- 45
+> 'E'- 90 
+> 'SE'- 135
+> 'S'- 180
+> 'SW'- 225 
+> 'W'- 270
+> 'NW'- 315
 ```
 
 _EXAMPLES_
@@ -492,7 +508,15 @@ _Aircraft: Classname (str) - classname of the aircraft you want to use.
 _dropvehicle: Classname (str) - classname of the vehicle you want to drop in.
 _addcrew: Boolean - IF true, Crew/units will be added to the dropped vehicle.
 _InsertDistance: Value - Distance in meters for how far away the aircraft will spawn.
-_Ship_direction: Number - uses Compass bearings, see: [0, 45, 90, 135, 180, 225, 270, 315];
+_direction: Number - direction the ship comes in from, uses compass bearings, see:
+> 'N'- 0
+> 'NE'- 45
+> 'E'- 90 
+> 'SE'- 135
+> 'S'- 180
+> 'SW'- 225 
+> 'W'- 270
+> 'NW'- 315
 ```
 
 _EXAMPLES_
@@ -508,7 +532,15 @@ _position = (getpos _MissionplacedOBJ);
 _SYNTAX_
 ```sqf
 _position: [Array] - Example: _pos = (getpos _this);
-_Ship_direction: Number - uses Compass bearings, see: [0, 45, 90, 135, 180, 225, 270, 315];
+_direction: Number - direction the ship comes in from, uses compass bearings, see:
+> 'N'- 0
+> 'NE'- 45
+> 'E'- 90 
+> 'SE'- 135
+> 'S'- 180
+> 'SW'- 225 
+> 'W'- 270
+> 'NW'- 315
 _destructionradius: Value - Radius of entire glassed area in meters, buildings get damaged.
 _Killradius: Value - Units/Buildings area in merters that will be completely vaporized!
 ```
@@ -557,7 +589,15 @@ _Aircraft: Classname (str) - classname of the aircraft you want to use.
 _dropvehicle: Classname (str) - classname of the vehicle you want to drop in.
 _addcrew: Boolean - IF true, Crew/units will be added to the dropped vehicle.
 _InsertDistance: Value - Distance in meters for how far away the aircraft will spawn.
-_Ship_direction: Number - uses Compass bearings, see: [0, 45, 90, 135, 180, 225, 270, 315];
+_direction: Number - direction the ship comes in from, uses compass bearings, see:
+> 'N'- 0
+> 'NE'- 45
+> 'E'- 90 
+> 'SE'- 135
+> 'S'- 180
+> 'SW'- 225 
+> 'W'- 270
+> 'NW'- 315
 ```
 
 _EXAMPLES_
@@ -578,7 +618,15 @@ _Aircraft: Classname (str) - classname of the aircraft you want to use.
 _dropvehicle: Classname (str) - classname of the vehicle you want to drop in.
 _addcrew: Boolean - IF true, Crew/units will be added to the dropped vehicle.
 _InsertDistance: Value - Distance in meters for how far away the aircraft will spawn.
-_Ship_direction: Number - uses Compass bearings, see: [0, 45, 90, 135, 180, 225, 270, 315];
+_direction: Number - direction the ship comes in from, uses compass bearings, see:
+> 'N'- 0
+> 'NE'- 45
+> 'E'- 90 
+> 'SE'- 135
+> 'S'- 180
+> 'SW'- 225 
+> 'W'- 270
+> 'NW'- 315
 ```
 
 _EXAMPLES_
