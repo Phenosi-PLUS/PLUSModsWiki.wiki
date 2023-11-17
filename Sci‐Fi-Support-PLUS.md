@@ -55,7 +55,7 @@ CODE: [_object] call PHAN_ScifiSupportPlus_fnc_selectShip;
 
 Example: 
 _object = _MissionplacedOBJ;
-[_object] call PHAN_ScifiSupportPlus_fnc_selectShip
+[_object] call PHAN_ScifiSupportPlus_fnc_selectShip;
 ```
 
 ### Move Ship
