@@ -744,7 +744,7 @@ _position = (getpos _MissionplacedOBJ);
 ```
 
 ## Warhammer 40K
-### Orbital Imperial Knight deployment
+### Imperial Knight deployment
 
 _SYNTAX_
 ```sqf
@@ -770,6 +770,27 @@ CODE: [_position, _KnightToDrop,_AddCrewToggle,_ActivedAi,_WeaponSelection] call
 EXAMPLE: 
 _position = (getpos _MissionplacedOBJ);
 [_position,"WBK_ImperialKnight_Dreadblade",false,true,0] call PHAN_ScifiSupportPlus_fnc_WH40K_OrbitalImperialKnightDeployment;
+```
+
+### Armiger Knight deployment
+
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+_KnightToDrop: Classname - Classname of the Imperial knight you want to drop.
+_AddCrewToggle: Boolean (Default: False) - NOT USED ATM, LEAVE FALSE!
+_ActivedAi: Boolean (Default: true) - Runs webknight's code to start the knight once dropped.
+```
+
+_EXAMPLES_
+```sqf
+CODE: [_position, _KnightToDrop,_AddCrewToggle,_ActivedAi] call PHAN_ScifiSupportPlus_fnc_WH40K_OrbitalArmigerDeployment;
+```
+
+```sqf
+EXAMPLE: 
+_position = (getpos _MissionplacedOBJ);
+[_position,"WBK_ImperialKnight_Dreadblade",false,true] call PHAN_ScifiSupportPlus_fnc_WH40K_OrbitalImperialKnightDeployment;
 ```
 
 ### Bolter Storm
