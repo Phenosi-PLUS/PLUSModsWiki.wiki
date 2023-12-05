@@ -44,15 +44,8 @@ _position = (getpos MissionPlacedOBJ);
 [_position,12,100] call PHAN_fnc_122mm_Artillery_Rocket;
 ```
 ```sqf
-Barrage EXAMPLE: 
-for "_bombi" from 1 to (_amount) do {
-sleep 1;
-
-_pos = (getpos MissionPlacedOBJ);
-[_pos] call PHAN_fnc_122mm_Artillery_Rocket;
-
- };
-};
+Single rocket EXAMPLE: 
+[_position,1,2] call PHAN_fnc_122mm_Artillery_Rocket;
 ```
 
 ### 82mm Mortar Barrage
