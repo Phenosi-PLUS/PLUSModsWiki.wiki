@@ -28,18 +28,20 @@ EXAMPLE: [MissionPlacedOBJ, "R_230mm_HE", 1, 1, 10, {false}, 0, 2000, 150] spawn
 _SYNTAX_
 
 ```sqf
-_pos : [Array] format [PositionAGLS] - Example: _pos = (getpos _this);
+_posistion : [Array] format [PositionAGLS] - Example: _pos = (getpos _this);
+_amount: Number - (Optional, default 12) number of rockets to be fired
+_radius: Number - (Optional, default 100) radius of target area in meters
 ```
 
 _EXAMPLES_
 ```sqf
-CODE: [_pos] call PHAN_fnc_122mm_Artillery_Rocket;
+CODE: [_position,_amount,_radius] call PHAN_fnc_122mm_Artillery_Rocket;
 ```
 
 ```sqf
 EXAMPLE:
-_pos = (getpos MissionPlacedOBJ);
-[_pos] call PHAN_fnc_122mm_Artillery_Rocket;
+_position = (getpos MissionPlacedOBJ);
+[_position,12,100] call PHAN_fnc_122mm_Artillery_Rocket;
 ```
 ```sqf
 Barrage EXAMPLE: 
