@@ -11,7 +11,7 @@ _maincolor: Color: RBG (Default [1,1,1])
 _EXAMPLES_
 ```sqf
 CODE:
-this setVariable ["AL_lowfog_ON", true, true];
+_object setVariable ["AL_lowfog_ON", true, true];
 [[_object, _maincolor], "\WeatherPLUS\Functions\AL_localfog\low_fog.sqf"] remoteExec ["execVM", 0, true];
 ```
 
