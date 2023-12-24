@@ -1,6 +1,26 @@
 # Functions
 
-### Low fog (WIP!)
+### Low fog
+_SYNTAX_
+
+```sqf
+_object: Object: Best to run the code on the init box of an invisible helipad (reference the object using `this`)
+_maincolor: Color: RBG (Default [1,1,1])
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+this setVariable ["AL_lowfog_ON", true, true];
+[[_object, _maincolor], "\WeatherPLUS\Functions\AL_localfog\low_fog.sqf"] remoteExec ["execVM", 0, true];
+```
+
+```sqf
+EXAMPLE:
+// Setting a variable on object created, could be used to delete at once all Land_HelipadEmpty_F with this variable
+this setVariable ["AL_lowfog_ON", true, true];
+[[this, [1,1,1]], "\WeatherPLUS\Functions\AL_localfog\low_fog.sqf"] remoteExec ["execVM", 0, true];
+```
 
 ### Player fog
 _SYNTAX_
