@@ -581,6 +581,22 @@ _position = (getpos _MissionplacedOBJ);
 ```
 
 ## Flood
+### Spore pod (infectious!)
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position] call PHAN_ScifiSupportPlus_fnc_Flood_SporePod;
+
+Example: 
+_position = (getpos _MissionplacedOBJ);
+[_position] call PHAN_ScifiSupportPlus_fnc_Flood_SporePod;
+```
+
 ### Dispersal pod
 _SYNTAX_
 ```sqf
