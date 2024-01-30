@@ -303,7 +303,7 @@ CODE:
 
 Example: 
 _position = (getpos _MissionplacedOBJ);
-[_position,OPTRE_M12R_AA,true] call PHAN_ScifiSupportPlus_fnc_OPTRE_OrbitalVehicleDeployment;
+[_position,"OPTRE_M12R_AA",true] call PHAN_ScifiSupportPlus_fnc_OPTRE_OrbitalVehicleDeployment;
 ```
 ## Covenant
 ### Plasma Mortar
@@ -554,6 +554,31 @@ Example:
 _position = (getpos _MissionplacedOBJ);
 [_position,45,1000,500] call PHAN_ScifiSupportPlus_fnc_COV_GlassingStrike;
 ```
+### Scarab Drop
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+_direction: Number - direction the ship comes in from, uses compass bearings, see:
+> 'N'- 0
+> 'NE'- 45
+> 'E'- 90 
+> 'SE'- 135
+> 'S'- 180
+> 'SW'- 225 
+> 'W'- 270
+> 'NW'- 315
+_ScarabType: Classname (str) - The type of Scarab that will be deployed by aircraft
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position, _Direction,_ScarabType] call PHAN_ScifiSupportPlus_fnc_COV_ScarabDrop;
+
+Example: 
+_position = (getpos _MissionplacedOBJ);
+[_position, 45,'NJP_Scarab_Hull_Base'] call PHAN_ScifiSupportPlus_fnc_COV_ScarabDrop;
+```
 
 ## Flood
 ### Dispersal pod
@@ -744,6 +769,41 @@ _position = (getpos _MissionplacedOBJ);
 ```
 
 ## Warhammer 40K
+### Necron Teleporter
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position] call PHAN_ScifiSupportPlus_fnc_WH40K_Necron_Spawner;
+
+Example: 
+_position = (getpos _MissionplacedOBJ);
+[_position] call PHAN_ScifiSupportPlus_fnc_WH40K_Necron_Spawner;
+```
+
+### Orbital Vehicle Deployment
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+_ContainerToUse: Classname (str) - Clasname of the container that will be used
+_VehicleToDrop: Classname (str) - classname of the vehicle you want to drop.
+_AddCrewToggle: Boolean - Enable to add crew/units to the dropped vehicle.
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position,_ContainerToUse,_VehicleToDrop,_AddCrewToggle] call PHAN_ScifiSupportPlus_fnc_WH40K_OrbitalVehicleDeployment;
+
+Example: 
+_position = (getpos _MissionplacedOBJ);
+[_position,'UNSC_Orbital_Crate_Imperium','B_Truck_01_transport_F',true] call PHAN_ScifiSupportPlus_fnc_WH40K_OrbitalVehicleDeployment;
+```
+
 ### Imperial Knight deployment
 
 _SYNTAX_
