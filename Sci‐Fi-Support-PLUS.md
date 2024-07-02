@@ -1,5 +1,5 @@
 # Functions
-## Capital Ships and FTL
+## FTL System
 ### Jump Ship in
 _SYNTAX_
 ```sqf
@@ -970,6 +970,36 @@ CODE:
 Example: 
 _position = (getpos _MissionplacedOBJ);
 [_position] call PHAN_ScifiSupportPlus_fnc_WH40K_Necron_Spawner;
+```
+### Aircraft Vehicle drop
+Note: Cinerous (or Valkyrie)
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+_Aircraft: Classname (str) - classname of the aircraft you want to use, example: "REFORT_Helicoptor_Base".
+_dropvehicle: Classname (str) - classname of the vehicle you want to drop in.
+_addcrew: Boolean - IF true, Crew/units will be added to the dropped vehicle.
+_InsertDistance: Value - Distance in meters for how far away the aircraft will spawn.
+_direction: Number - direction the ship comes in from, uses compass bearings, see:
+> 'N'- 0
+> 'NE'- 45
+> 'E'- 90 
+> 'SE'- 135
+> 'S'- 180
+> 'SW'- 225 
+> 'W'- 270
+> 'NW'- 315
+_IsCaptive: Boolean - IF true enter Safe passage mode, Apply modifications to aircraft and crew so they don't get shot down 
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position,_Aircraft,_dropvehicle,_addcrew,_InsertDistance,_Ship_direction,_IsCaptive] call PHAN_ScifiSupportPlus_fnc_WH40K_VehicleDrop;
+
+Example: 
+_position = (getpos _MissionplacedOBJ);
+[_position,"REFORT_Helicoptor_Base","Vehicle_Classname",true,2000,45,false] call PHAN_ScifiSupportPlus_fnc_WH40K_VehicleDrop;
 ```
 
 ### Orbital Vehicle Deployment
