@@ -1,5 +1,5 @@
 # Functions
-## Capital Ships and FTL
+## FTL System
 ### Jump Ship in
 _SYNTAX_
 ```sqf
@@ -41,8 +41,30 @@ _object = _MissionplacedOBJ;
 [_object] call ScifiSupportPLUS_fnc_JumpOut;
 ```
 
+### Make Ship Moveable
+README: ANY ship NOT spawned in with the `Jump Ship in` module or fucntion needs to run this function first!
+
+_SYNTAX_
+```sqf
+_Ship: Argument - References the ship
+```
+
+_EXAMPLES_
+```sqf
+CODE: [_ShipObject] call ScifiSupportPLUS_fnc_MakeShipmoveable;
+
+Example: 
+// Select the ship.
+_Ship = _myship;
+OR can also be global
+_Ship = myship1;
+
+//EXAMPLE: initbox of an 3DEN placed ship.
+myship1 = [this] call ScifiSupportPLUS_fnc_MakeShipmoveable;
+```
+
 ### Move Ship
-Use the ZEN context menu 'Move ship' when selecting any ship in ZEUS
+README: Use the ZEN context menu 'Move ship' when selecting any ship in ZEUS
 OR use the code below.
 
 _SYNTAX_
