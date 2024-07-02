@@ -26,7 +26,7 @@ _position = (getpos _MissionplacedOBJ);
 _Createdship = [_position, 45, 750, "COV_CCS"] call SciFiSupportPLUS_fnc_JumpShipIn;
 ```
 ### Make Ship Moveable
-README: ANY ship NOT spawned in with the `Jump Ship in` module or fucntion needs to run this function first!
+README: ANY ship NOT spawned in with the `Jump Ship in` module or function needs to run this function first!
 
 _SYNTAX_
 ```sqf
