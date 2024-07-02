@@ -1,9 +1,9 @@
 # Functions
-## FTL System
+## Capital Ships and FTL
 ### Jump Ship in
 _SYNTAX_
 ```sqf
-_position: [Array] format [PositionATL] - Example: _pos = (getposATL _this);
+_position: [Array] format [PositionAGLS] - Example: _pos = (getpos _this);
 _direction: Number - direction the ship comes in from, uses compass bearings, see:
 > 'N'- 0
 > 'NE'- 45
@@ -201,21 +201,58 @@ Example:
 _position = (getpos _MissionplacedOBJ);
 [_position, 100,300] call PHAN_ScifiSupportPlus_fnc_OPTRE_ShredderCannon;
 ```
-
-### MAC Strike
+### Armed Frigate
 _SYNTAX_
 ```sqf
 _position: [Array] - Example: _pos = (getpos _this);
+_Ship_direction: Number - direction the ship comes in from, uses compass bearings, see:
+> 'N'- 0
+> 'NE'- 45
+> 'E'- 90 
+> 'SE'- 135
+> 'S'- 180
+> 'SW'- 225 
+> 'W'- 270
+> 'NW'- 315
+_altitude: Number - (default 750)
+_ship: Classname (str) - classname of the ship you want to jump in, example: "OPTRE_Frigate_UNSC".
+_Exitoptions : 0 = "Retreat (Jump out)", 1 = "Crash Ship"
 ```
 
 _EXAMPLES_
 ```sqf
 CODE:
-[_position] call PHAN_ScifiSupportPlus_fnc_OPTRE_MACStrike;
+_Createdship = [_position, _Ship_direction, _Altitude, _Ship, _Exitoptions] call PHAN_ScifiSupportPlus_fnc_UNSC_ArmedFrigate;
 
 Example: 
 _position = (getpos _MissionplacedOBJ);
-[_position] call PHAN_ScifiSupportPlus_fnc_OPTRE_MACStrike;
+_Createdship = [_position, 90, 750, "OPTRE_Frigate_UNSC", 0] call PHAN_ScifiSupportPlus_fnc_UNSC_ArmedFrigate;
+```
+### MAC Strike
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+_direction: Number - direction the ship comes in from, uses compass bearings, see:
+> 'N'- 0
+> 'NE'- 45
+> 'E'- 90 
+> 'SE'- 135
+> 'S'- 180
+> 'SW'- 225 
+> 'W'- 270
+> 'NW'- 315
+_ship: Classname (str) - classname of the ship you want to jump in, example: "OPTRE_Frigate_UNSC".
+_EndWithJumpOut : Boolean - IF true, Jump out ship afterwards
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position, _Ship_direction, _Ship, _EndwithJumpOut] call PHAN_ScifiSupportPlus_fnc_OPTRE_MACStrike;
+
+Example: 
+_position = (getpos _MissionplacedOBJ);
+[_position, 90, "OPTRE_Frigate_UNSC", true] call PHAN_ScifiSupportPlus_fnc_OPTRE_MACStrike;
 ```
 ### Squad drop pod (UNSC)
 _SYNTAX_
@@ -259,16 +296,17 @@ _direction: Number - direction the ship comes in from, uses compass bearings, se
 > 'SW'- 225 
 > 'W'- 270
 > 'NW'- 315
+_IsCaptive: Boolean - IF true enter Safe passage mode, Apply modifications to aircraft and crew so they don't get shot down 
 ```
 
 _EXAMPLES_
 ```sqf
 CODE:
-[_position,_Aircraft,_dropvehicle,_addcrew,_InsertDistance,_Ship_direction] call PHAN_ScifiSupportPlus_fnc_OPTRE_PelicanVehicleDrop;
+[_position,_Aircraft,_dropvehicle,_addcrew,_InsertDistance,_Ship_direction,_IsCaptive] call PHAN_ScifiSupportPlus_fnc_OPTRE_PelicanVehicleDrop;
 
 Example: 
 _position = (getpos _MissionplacedOBJ);
-[_position,"OPTRE_Pelican_unarmed","OPTRE_M12_FAV",true,2000,45] call PHAN_ScifiSupportPlus_fnc_OPTRE_PelicanVehicleDrop;
+[_position,"OPTRE_Pelican_unarmed","OPTRE_M12_FAV",true,2000,45,false] call PHAN_ScifiSupportPlus_fnc_OPTRE_PelicanVehicleDrop;
 ```
 ### Structural Reinforcement
 _SYNTAX_
@@ -517,17 +555,147 @@ _direction: Number - direction the ship comes in from, uses compass bearings, se
 > 'SW'- 225 
 > 'W'- 270
 > 'NW'- 315
+_IsCaptive: Boolean - IF true enter Safe passage mode, Apply modifications to aircraft and crew so they don't get shot down 
 ```
 
 _EXAMPLES_
 ```sqf
 CODE:
-[_position,_Aircraft,_dropvehicle,_addcrew,_InsertDistance,_Ship_direction] call PHAN_ScifiSupportPlus_fnc_COV_SpiritVehicleDrop;
+[_position,_Aircraft,_dropvehicle,_addcrew,_InsertDistance,_Ship_direction,_IsCaptive] call PHAN_ScifiSupportPlus_fnc_COV_SpiritVehicleDrop;
 
 Example: 
 _position = (getpos _MissionplacedOBJ);
-[_position,"OPTRE_FC_Spirit","OPTRE_FC_Ghost",true,2000,45] call PHAN_ScifiSupportPlus_fnc_COV_SpiritVehicleDrop;
+[_position,"OPTRE_FC_Spirit","OPTRE_FC_Ghost",true,2000,45,false] call PHAN_ScifiSupportPlus_fnc_COV_SpiritVehicleDrop;
 ```
+### Armed Cruiser
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+_Ship_direction: Number - direction the ship comes in from, uses compass bearings, see:
+> 'N'- 0
+> 'NE'- 45
+> 'E'- 90 
+> 'SE'- 135
+> 'S'- 180
+> 'SW'- 225 
+> 'W'- 270
+> 'NW'- 315
+_altitude: Number - (default 750)
+_ship: Classname (str) - classname of the ship you want to jump in, example: "COV_SDV".
+_Exitoptions : 0 = "Retreat (Jump out)", 1 = "Crash Ship"
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+_Createdship = [_position, _Ship_direction, _Altitude, _Ship, _EndChoice] call PHAN_ScifiSupportPlus_fnc_COV_ArmedCruiser;
+
+Example: 
+_position = (getpos _MissionplacedOBJ);
+_Createdship = [_position, 90, 750, "COV_SDV", 0] call PHAN_ScifiSupportPlus_fnc_COV_ArmedCruiser;
+```
+
+### Covenant Troop Deployment
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+_direction: Number - direction the ship comes in from, uses compass bearings, see:
+> 'N'- 0
+> 'NE'- 45
+> 'E'- 90 
+> 'SE'- 135
+> 'S'- 180
+> 'SW'- 225 
+> 'W'- 270
+> 'NW'- 315
+_dropside: Side - The side the spawned units will be on. Example, [east] (must be in Square brackets).
+_HeavyPodSelection: Value - What type of Units to spawn.
+> 0 is Elites
+> 1 is Jackals
+> 2 is Grunts
+> 3 is WBK: HALO
+> 4 is Mixed
+_AmountofHeavyPods: Number - Number of Heavy Drop Pods to deploy.
+_LightPodSelection: Value - What type of Units to spawn.
+> 0 is Minor elite
+> 1 is Major elite
+> 2 is Spec Ops elite
+> 3 is Field Marshal elite
+> 4 is Ultra elite
+> 5 is Zealot elite
+> 6 is Honor Guard elite
+> 7 is WBK: HALO elites
+> 8 is Sword Elite (IMS)
+_AmountofLightPods: Number - Number of Light Drop Pods to deploy.
+_AmountofHunterPods: Number - Number of Hunter Drop Pods to deploy.
+_EndWithJumpOut: Boolean - If true, the ship will leave after deploying the troops.
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position, _direction, _dropside, _HeavyPodSelection, _AmountofHeavyPods, _LightPodSelection, _AmountofLightPods, _AmountofHunterPods, _EndWithJumpOut] call PHAN_ScifiSupportPlus_fnc_COV_TroopDeployment;
+
+Example: 
+_position = (getpos _MissionplacedOBJ);
+_direction = 90;
+_dropside = [east];
+_HeavyPodSelection = "Elites";
+_AmountofHeavyPods = 3;
+_LightPodSelection = "Spec Ops";
+_AmountofLightPods = 4;
+_AmountofHunterPods = 1;
+_EndWithJumpOut = true;
+
+[_position, _direction, _dropside, _HeavyPodSelection, _AmountofHeavyPods, _LightPodSelection, _AmountofLightPods, _AmountofHunterPods, _EndWithJumpOut] call PHAN_ScifiSupportPlus_fnc_COV_TroopDeployment;
+```
+
+### Covenant QRF Deployment
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+_direction: Number - direction the ship comes in from, uses compass bearings, see:
+> 'N'- 0
+> 'NE'- 45
+> 'E'- 90 
+> 'SE'- 135
+> 'S'- 180
+> 'SW'- 225 
+> 'W'- 270
+> 'NW'- 315
+_dropside: Side - The side the spawned units will be on. Example, [east] (must be in Square brackets).
+_LightPodSelection: Value - What type of Units to spawn.
+> 0 is Minor elite
+> 1 is Major elite
+> 2 is Spec Ops elite
+> 3 is Field Marshal elite
+> 4 is Ultra elite
+> 5 is Zealot elite
+> 6 is Honor Guard elite
+> 7 is WBK: HALO elites
+> 8 is Sword Elite (IMS)
+_AmountofLightPods: Number - Number of Light Drop Pods to deploy.
+_AmountofBanshees: Number - Number of Banshees to deploy.
+_EndWithJumpOut: Boolean - If true, the ship will leave after deploying the troops.
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position, _direction, _dropside, _LightPodSelection, _AmountofLightPods, _AmountofBanshees, _EndWithJumpOut] call PHAN_ScifiSupportPlus_fnc_COV_QRF_Deployment;
+
+Example: 
+_position = (getpos _MissionplacedOBJ);
+_direction = 90;
+_dropside = [east];
+_LightPodSelection = 8;
+_AmountofLightPods = 8;
+_AmountofBanshees = 2;
+_EndWithJumpOut = true;
+
+[_position, _direction, _dropside, _LightPodSelection, _AmountofLightPods, _AmountofBanshees, _EndWithJumpOut] call PHAN_ScifiSupportPlus_fnc_COV_QRF_Deployment;
+```
+
 ### Glassing Strike
 _SYNTAX_
 ```sqf
@@ -543,16 +711,17 @@ _direction: Number - direction the ship comes in from, uses compass bearings, se
 > 'NW'- 315
 _destructionradius: Value - Radius of entire glassed area in meters, buildings get damaged.
 _Killradius: Value - Units/Buildings area in merters that will be completely vaporized!
+_EndWithJumpOut : Boolean - IF true, Jump out ship afterwards
 ```
 
 _EXAMPLES_
 ```sqf
 CODE:
-[_position,_Ship_direction,_destructionradius,_Killradius] call PHAN_ScifiSupportPlus_fnc_COV_GlassingStrike;
+[_position, _Ship_direction,_destructionradius,_Killradius,_EndWithJumpOut] call PHAN_ScifiSupportPlus_fnc_COV_GlassingStrike;
 
 Example: 
 _position = (getpos _MissionplacedOBJ);
-[_position,45,1000,500] call PHAN_ScifiSupportPlus_fnc_COV_GlassingStrike;
+[_position,45,1000,500,true] call PHAN_ScifiSupportPlus_fnc_COV_GlassingStrike;
 ```
 ### Scarab Drop
 _SYNTAX_
@@ -639,16 +808,17 @@ _direction: Number - direction the ship comes in from, uses compass bearings, se
 > 'SW'- 225 
 > 'W'- 270
 > 'NW'- 315
+_IsCaptive: Boolean - IF true enter Safe passage mode, Apply modifications to aircraft and crew so they don't get shot down 
 ```
 
 _EXAMPLES_
 ```sqf
 CODE:
-[_position, _Aircraft,_dropvehicle,_addcrew,_InsertDistance,_Ship_direction] call PHAN_ScifiSupportPlus_fnc_SW_LAATcVehicleDrop;
+[_position, _Aircraft,_dropvehicle,_addcrew,_InsertDistance,_Ship_direction,_IsCaptive] call PHAN_ScifiSupportPlus_fnc_SW_LAATcVehicleDrop;
 
 Example: 
 _position = (getpos _MissionplacedOBJ);
-[_position,"lsd_heli_laatc","3AS_Saber_M1",true,2000,45] call PHAN_ScifiSupportPlus_fnc_SW_LAATcVehicleDrop;
+[_position,"lsd_heli_laatc","3AS_Saber_M1",true,2000,45,false] call PHAN_ScifiSupportPlus_fnc_SW_LAATcVehicleDrop;
 ```
 
 ### HMP vehicle drop
@@ -668,16 +838,17 @@ _direction: Number - direction the ship comes in from, uses compass bearings, se
 > 'SW'- 225 
 > 'W'- 270
 > 'NW'- 315
+_IsCaptive: Boolean - IF true enter Safe passage mode, Apply modifications to aircraft and crew so they don't get shot down 
 ```
 
 _EXAMPLES_
 ```sqf
 CODE:
-[_position, _Aircraft,_dropvehicle,_addcrew,_InsertDistance,_Ship_direction] call PHAN_ScifiSupportPlus_fnc_SW_LAATcVehicleDrop;
+[_position, _Aircraft,_dropvehicle,_addcrew,_InsertDistance,_Ship_direction,_IsCaptive] call PHAN_ScifiSupportPlus_fnc_SW_LAATcVehicleDrop;
 
 Example: 
 _position = (getpos _MissionplacedOBJ);
-[_position,"3AS_HMP_Transport","3AS_AAT",true,2000,45] call PHAN_ScifiSupportPlus_fnc_SW_LAATcVehicleDrop;
+[_position,"3AS_HMP_Transport","3AS_AAT",true,2000,45,false] call PHAN_ScifiSupportPlus_fnc_SW_LAATcVehicleDrop;
 ```
 
 ### Droid Dispenser (CIS)
