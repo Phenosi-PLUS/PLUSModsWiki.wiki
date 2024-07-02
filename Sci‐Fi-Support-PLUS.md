@@ -3,9 +3,7 @@
 ### Jump Ship in
 _SYNTAX_
 ```sqf
-_ship: Classname (str) - classname of the ship you want to jump in, example: "COV_CCS".
 _position: [Array] format [PositionAGLS] - Example: _pos = (getpos _this);
-_altitude: Number - (default 750)
 _direction: Number - direction the ship comes in from, uses compass bearings, see:
 > 'N'- 0
 > 'NE'- 45
@@ -15,17 +13,17 @@ _direction: Number - direction the ship comes in from, uses compass bearings, se
 > 'SW'- 225 
 > 'W'- 270
 > 'NW'- 315
-_driftDistance: Number - (default 1000) How long the ship will drift forward to reach it's destination after the initial jump.
-_driftTime: Number - (default 10) For how long the ship will drift forward.
+_altitude: Number - (default 750)
+_ship: Classname (str) - classname of the ship you want to jump in, example: "COV_CCS".
 ```
 
 _EXAMPLES_
 ```sqf
-CODE: [_ship, _position, _altitude, _direction, _driftDistance, _driftTime] call PHAN_ScifiSupportPlus_fnc_FTL_JumpShipIn;
+CODE: _Createdship = [_position, _direction, _Altitude, _Ship] call SciFiSupportPLUS_fnc_JumpShipIn;
 
 Example: 
 _position = (getpos _MissionplacedOBJ);
-["COV_CCS", _position, 750, 45, 1000, 10] call PHAN_ScifiSupportPlus_fnc_FTL_JumpShipIn;
+_Createdship = [_position, 45, 750, "COV_CCS"] call SciFiSupportPLUS_fnc_JumpShipIn;
 ```
 
 ### Jump Ship Out
@@ -36,79 +34,58 @@ Object: Argument - Reference to the ship that needs to jump out.
 
 _EXAMPLES_
 ```sqf
-CODE: [_object] call PHAN_ScifiSupportPlus_fnc_FTL_JumpShipOut;
+CODE: [_object] call ScifiSupportPLUS_fnc_JumpOut;
 
 Example: 
 _object = _MissionplacedOBJ;
-[_object] call PHAN_ScifiSupportPlus_fnc_FTL_JumpShipOut;
-```
-
-### Select Ship
-_SYNTAX_
-```sqf
-Object: Argument - Reference to the ship that needs to be selected.
-```
-
-_EXAMPLES_
-```sqf
-CODE: [_object] call PHAN_ScifiSupportPlus_fnc_selectShip;
-
-Example: 
-_object = _MissionplacedOBJ;
-[_object] call PHAN_ScifiSupportPlus_fnc_selectShip;
+[_object] call ScifiSupportPLUS_fnc_JumpOut;
 ```
 
 ### Move Ship
+Use the ZEN context menu 'Move ship' when selecting any ship in ZEUS
+OR use the code below.
 _SYNTAX_
 ```sqf
-_ship : Argument - References the ship previously selected with the function: [_object] call PHAN_ScifiSupportPlus_fnc_selectShip;
-_position: [Array] format [PositionAGLS] - Example: _pos = (getpos _this);
-_turnDuration: : Number (Default: 5)
-_moveDuration: : Number (Default: 10)
+_Shiptomove: Argument - References the ship
+_positiontomoveShip: [Array] format [PositionATL] - Example: _pos = (getposATL _this);
 _altitude: Number (There is no default as it depends on the height you set for you own ship earlier)
 ```
 
 _EXAMPLES_
 ```sqf
-CODE: [_ship, _position, _turnDuration, _moveDuration, _altitude] call PHAN_ScifiSupportPlus_fnc_FTL_MoveShip;
+CODE: [_Shiptomove, _positiontomoveShip, _altitude] call ScifiSupportPLUS_fnc_moveShip_Scripted;
 
 Example: 
 // Select the ship.
-[_MissionplacedShip] call PHAN_ScifiSupportPlus_fnc_selectShip;
-_ship = missionNamespace getVariable "PHAN_ScifiSupportPlus_selectedShip";
+_Shiptomove = _myship;
+OR can also be global
+_Shiptomove = myship1;
 
 // Get the position of the where you want the ship to move.
-_position = (getpos _MissionplacedOBJ);
+_position = (getposATL _MissionplacedOBJ);
 
 //Run the move function.
-[_ship, _position, 10, 15, 750] call PHAN_ScifiSupportPlus_fnc_FTL_MoveShip;
+[_Shiptomove, _positiontomoveShip, _altitude] call ScifiSupportPLUS_fnc_moveShip_Scripted;
 ```
 
 ### Crash Ship
 _SYNTAX_
 ```sqf
-_ship : Argument - References the ship selected with PHAN_ScifiSupportPlus_fnc_selectShip.
-_position: [Array] format [PositionAGLS] - Example: _pos = (getpos _this);
-_duration: Number (Default: 10)] - Duration of the crash.
-_radius: Number (Default: 250) - Radius [m]
-_rate: Number (Default: 10) - Destroyed objects per second
-_colorCorrection: Boolean (Default: False) - Enable Nuke color correction.
+_object: Argument - References the ship
 ```
 
 _EXAMPLES_
 ```sqf
-CODE: [_ship, (AGLToASL _position), _duration, _radius, _rate, _colorCorrection] call PHAN_ScifiSupportPlus_fnc_FTL_CrashShip;
+CODE: [_object] call SciFiSupportPLUS_fnc_CrashShip;
 
 Full Example:
 // Select the ship.
-[_MissionplacedShip] call PHAN_ScifiSupportPlus_fnc_selectShip;
-_ship = missionNamespace getVariable "PHAN_ScifiSupportPlus_selectedShip";
-
-// Get the position of the crash.
-_position = (getpos _MissionplacedOBJ);
+_object= _myship;
+OR can also be global
+_object= myship1;
 
 //Run the Crash function.
-[_ship, (AGLToASL _position), 20, 250, 10, false] call PHAN_ScifiSupportPlus_fnc_FTL_CrashShip;
+[_object] call SciFiSupportPLUS_fnc_CrashShip;
 ```
 ## Resupply Pods
 ### Resupply Pods for every theme.
