@@ -973,6 +973,7 @@ _position = (getpos _MissionplacedOBJ);
 ```
 ### Aircraft Vehicle drop
 Note: Cinerous (or Valkyrie)
+
 _SYNTAX_
 ```sqf
 _position: [Array] - Example: _pos = (getpos _this);
