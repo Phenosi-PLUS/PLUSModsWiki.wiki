@@ -25,22 +25,6 @@ Example:
 _position = (getpos _MissionplacedOBJ);
 _Createdship = [_position, 45, 750, "COV_CCS"] call SciFiSupportPLUS_fnc_JumpShipIn;
 ```
-
-### Jump Ship Out
-_SYNTAX_
-```sqf
-Object: Argument - Reference to the ship that needs to jump out.
-```
-
-_EXAMPLES_
-```sqf
-CODE: [_object] call ScifiSupportPLUS_fnc_JumpOut;
-
-Example: 
-_object = _MissionplacedOBJ;
-[_object] call ScifiSupportPLUS_fnc_JumpOut;
-```
-
 ### Make Ship Moveable
 README: ANY ship NOT spawned in with the `Jump Ship in` module or fucntion needs to run this function first!
 
@@ -63,6 +47,20 @@ _Ship = myship1;
 myship1 = [this] call ScifiSupportPLUS_fnc_MakeShipmoveable;
 ```
 
+### Jump Ship Out
+_SYNTAX_
+```sqf
+Object: Argument - Reference to the ship that needs to jump out.
+```
+
+_EXAMPLES_
+```sqf
+CODE: [_object] call ScifiSupportPLUS_fnc_JumpOut;
+
+Example: 
+_object = _MissionplacedOBJ;
+[_object] call ScifiSupportPLUS_fnc_JumpOut;
+```
 ### Move Ship
 README: Use the ZEN context menu 'Move ship' when selecting any ship in ZEUS
 OR use the code below.
