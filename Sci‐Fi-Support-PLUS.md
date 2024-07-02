@@ -44,6 +44,7 @@ _object = _MissionplacedOBJ;
 ### Move Ship
 Use the ZEN context menu 'Move ship' when selecting any ship in ZEUS
 OR use the code below.
+
 _SYNTAX_
 ```sqf
 _Shiptomove: Argument - References the ship
