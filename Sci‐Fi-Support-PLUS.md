@@ -3,7 +3,7 @@
 ### Jump Ship in
 _SYNTAX_
 ```sqf
-_position: [Array] format [PositionAGLS] - Example: _pos = (getpos _this);
+_position: [Array] format [PositionATL] - Example: _pos = (getposATL _this);
 _direction: Number - direction the ship comes in from, uses compass bearings, see:
 > 'N'- 0
 > 'NE'- 45
