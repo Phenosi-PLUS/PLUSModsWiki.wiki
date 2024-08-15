@@ -66,7 +66,7 @@ EXAMPLE:
 [MissionPlacedOBJ, 25, (20), 1, 1, true] spawn CBRN_Fnc_ChemicalLeak;
 ```
 
-### Remove Exposure
+### Remove Exposure (reset)
 _SYNTAX_
 
 ```sqf
@@ -94,7 +94,7 @@ _SYNTAX_
 
 ```sqf
 _unit : [Object] or [Unit] - Unit that needs to have the exposure to Chemical Weapons removed.
-_State : BOOLEAN - True or false, toggle immunity with it.
+_State : BOOLEAN - true or false, toggle immunity with it.
 ```
 
 _EXAMPLES_
@@ -112,5 +112,5 @@ Run this code.
 [Miller, true] call CBRN_fnc_makeImmune;
 
 //To Remove Miller's immunity
-[Miller, true] call CBRN_fnc_makeImmune;
+[Miller, false] call CBRN_fnc_makeImmune;
 ```
