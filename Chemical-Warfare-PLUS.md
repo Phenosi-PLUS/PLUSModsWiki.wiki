@@ -13,7 +13,7 @@ AOTA = **A**ll **o**f **t**he **a**bove
 `3` --> **Tier 4** (Blister agent): Instantly lethal without full coverage (burn wounds).
 
     - Counter: AOTA
-`4` --> **Tier 5** (Nova gas): Instantly infectious without full coverage (REQUIRES: WebKnight's Zombies and Creatures <steam://openurl/https://steamcommunity.com/sharedfiles/filedetails/?id=2789152015>).
+`4` --> **Tier 5** (Nova gas): Instantly infectious without full coverage (REQUIRES: WebKnight's Zombies and Creatures).
 
     - Counter: AOTA
 
