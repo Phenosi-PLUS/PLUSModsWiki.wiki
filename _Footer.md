@@ -1,1 +1,1 @@
-If you have any Questions visit our [Discord Server](https://discord.gg/STM3WyvNeJ)
+If you have any Questions visit my [Discord Server](https://discord.gg/STM3WyvNeJ)
