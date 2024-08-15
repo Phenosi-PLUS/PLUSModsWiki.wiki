@@ -1,5 +1,6 @@
 ### Chemical index
 AOTA = **A**ll **o**f **t**he **a**bove
+
 `0` --> **Tier 1** (CS gas): Non-lethal, prolonged exposure can knock you out.
 
     - Counter: Facewear that covers your face.
