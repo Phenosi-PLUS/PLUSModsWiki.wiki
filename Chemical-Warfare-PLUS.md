@@ -22,11 +22,11 @@ _SYNTAX_
 
 ```sqf
 _position: [Position] of an object placed in the mission.
-_Radius: VALUE - Radius the Gas will spread across
+_Radius: VALUE - Radius the Gas will spread across (meters)
 _Lifetime: VALUE - How long the mist should linger in seconds
 _ChemicalIndex: VALUE - SEE **Chemical index**
 _Thickness: VALUE - The thickness of the mist (Min. 1, to Max. 3)
-_verticleSpread: VALUE -Leave at 2, doesn't change anything for your purposes.
+_verticleSpread: VALUE - Leave at 2, doesn't change anything for your purposes.
 
 _Note_: You best leave _verticleSpread at `2 and _Thickness at `1`
 ```
@@ -40,6 +40,30 @@ CODE: [_position, _Radius, _Lifetime, _ChemicalIndex, _verticleSpread, _Thicknes
 EXAMPLE: 
 _GasPos= (getPosATL MissionPlacedOBJ) vectorAdd [0,0,3];
 [_GasPos, 15, 60, 1, 2, 1] remoteExec ["CBRN_fnc_spawnMist", 0, true];
+```
+
+### Chemical Leak
+_SYNTAX_
+
+```sqf
+_Object: An object/unit/vehicle placed in the mission.
+_Radius: VALUE - Radius the Gas will spread across
+_Lifetime: VALUE - _**Should Always be `20`, Leak will continue indefinitely until Sealed!**_
+_Thickness: VALUE - The thickness of the mist (Min. 1, to Max. 3)
+_ChemicalIndex: VALUE - SEE **Chemical index**
+_isSealable: BOOLEAN - if you want the object/unit/vehicle to sealable with a 'Sealant Tube' item. SET this to **TRUE**
+
+_Note_: You best leave _Thickness at `1`.
+```
+
+_EXAMPLES_
+```sqf
+CODE: [_Object, _radius, _lifetime, _thickness, _ChemicalIndex, _isSealable] spawn CBRN_Fnc_ChemicalLeak;
+```
+
+```sqf
+EXAMPLE: 
+[MissionPlacedOBJ, 25, (20), 1, 1, true] spawn CBRN_Fnc_ChemicalLeak;
 ```
 
 ### Remove Exposure
