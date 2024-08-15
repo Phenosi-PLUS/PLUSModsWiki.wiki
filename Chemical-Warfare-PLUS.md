@@ -87,6 +87,7 @@ Place a unit and call his Variable name `Miller`.
 Run this code.
 Miller setVariable ["CBRN_exposure", 0, true];
 ["CBRN_unitExposureLevelChanged", [Miller, 0], Miller] remoteExec ["CBA_fnc_targetEvent", 0, true];
+```
 
 ### Make Immune (Toggle)
 _SYNTAX_
@@ -112,3 +113,4 @@ Run this code.
 
 //To Remove Miller's immunity
 [Miller, true] call CBRN_fnc_makeImmune;
+```
