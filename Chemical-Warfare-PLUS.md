@@ -28,7 +28,7 @@ _ChemicalIndex: VALUE - SEE **Chemical index**
 _Thickness: VALUE - The thickness of the mist (Min. 1, to Max. 3)
 _verticleSpread: VALUE - Leave at 2, doesn't change anything for your purposes.
 
-_Note_: You best leave _verticleSpread at `2 and _Thickness at `1`
+Note: You best leave _verticleSpread at `2 and _Thickness at `1`!
 ```
 
 _EXAMPLES_
@@ -53,7 +53,7 @@ _Thickness: VALUE - The thickness of the mist (Min. 1, to Max. 3)
 _ChemicalIndex: VALUE - SEE **Chemical index**
 _isSealable: BOOLEAN - if you want the object/unit/vehicle to sealable with a 'Sealant Tube' item. SET this to **TRUE**
 
-_Note_: You best leave _Thickness at `1`.
+Note: You best leave _Thickness at `1`!.
 ```
 
 _EXAMPLES_
@@ -70,7 +70,7 @@ EXAMPLE:
 _SYNTAX_
 
 ```sqf
-unit : [Object] or [Unit] - Unit that needs to have the exposure to Chemical Weapons removed.
+_unit : [Object] or [Unit] - Unit that needs to have the exposure to Chemical Weapons removed.
 ```
 
 _EXAMPLES_
@@ -87,3 +87,28 @@ Place a unit and call his Variable name `Miller`.
 Run this code.
 Miller setVariable ["CBRN_exposure", 0, true];
 ["CBRN_unitExposureLevelChanged", [Miller, 0], Miller] remoteExec ["CBA_fnc_targetEvent", 0, true];
+
+### Make Immune (Toggle)
+_SYNTAX_
+
+```sqf
+_unit : [Object] or [Unit] - Unit that needs to have the exposure to Chemical Weapons removed.
+_State : BOOLEAN - True or false, toggle immunity with it.
+```
+
+_EXAMPLES_
+```sqf
+CODE: 			
+[_unit, _State] call CBRN_fnc_makeImmune;
+```
+
+```sqf
+EXAMPLE: 
+Place a unit and call his Variable name `Miller`.
+
+Run this code.
+//To make Miller immune
+[Miller, true] call CBRN_fnc_makeImmune;
+
+//To Remove Miller's immunity
+[Miller, true] call CBRN_fnc_makeImmune;
