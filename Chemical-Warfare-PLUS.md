@@ -17,23 +17,25 @@ AOTA = **A**ll **o**f **t**he **a**bove
 
     - Counter: AOTA
 
-### Nerve agent
+### Spawn Mist area
 _SYNTAX_
 
 ```sqf
-MissionPlacedOBJ : [Position], [Object] or [String] - Target position, can be object, position or marker name
-Radius: VALUE - Radius the Gas will spread across (Min. 1, to Max. 60)
-Lifetime: VALUE - How long the mist should linger in seconds (Min. 1, to Max. 30)
+MissionPlacedOBJ : [Position] of an object placed in the mission.
+Radius: VALUE - Radius the Gas will spread across
+Lifetime: VALUE - How long the mist should linger in seconds
 Thickness: VALUE - The thickness of the mist (Min. 1, to Max. 3)
 ```
 
 _EXAMPLES_
 ```sqf
-CODE: [MissionPlacedOBJ , _Radius, _Lifetime, 2, 2, _Thickness] remoteExec ["CBRN_fnc_spawnMist", 0, true];
+CODE: [_position, _Radius, _Lifetime, _ChemicalIndex, _verticleSpread, _Thickness] remoteExec ["CBRN_fnc_spawnMist", 0, true];
 ```
 
 ```sqf
-EXAMPLE: [MissionPlacedOBJ , 25, 60, 2, 2, 1] remoteExec ["CBRN_fnc_spawnMist", 0, true];
+EXAMPLE: 
+_GasPos= (getPosATL MissionPlacedOBJ) vectorAdd [0,0,3];
+[_GasPos, 15, 60, 1, 2, 1] remoteExec ["CBRN_fnc_spawnMist", 0, true];
 ```
 
 ### Remove Exposure
