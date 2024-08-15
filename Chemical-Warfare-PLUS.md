@@ -21,10 +21,14 @@ AOTA = **A**ll **o**f **t**he **a**bove
 _SYNTAX_
 
 ```sqf
-MissionPlacedOBJ : [Position] of an object placed in the mission.
-Radius: VALUE - Radius the Gas will spread across
-Lifetime: VALUE - How long the mist should linger in seconds
-Thickness: VALUE - The thickness of the mist (Min. 1, to Max. 3)
+_position: [Position] of an object placed in the mission.
+_Radius: VALUE - Radius the Gas will spread across
+_Lifetime: VALUE - How long the mist should linger in seconds
+_ChemicalIndex: VALUE - SEE **Chemical index**
+_Thickness: VALUE - The thickness of the mist (Min. 1, to Max. 3)
+_verticleSpread: VALUE -Leave at 2, doesn't change anything for your purposes.
+
+_Note_: You best leave _verticleSpread at `2 and _Thickness at `1`
 ```
 
 _EXAMPLES_
@@ -47,7 +51,9 @@ unit : [Object] or [Unit] - Unit that needs to have the exposure to Chemical Wea
 
 _EXAMPLES_
 ```sqf
-CODE: ["CBRN_unitExposureLevelChanged", [unit, 0], unit] remoteExec ["CBA_fnc_targetEvent", 0, true];
+CODE: 			
+_unit setVariable ["CBRN_exposure", 0, true];
+["CBRN_unitExposureLevelChanged", [_unit , 0], _unit ] remoteExec ["CBA_fnc_targetEvent", 0, true];
 ```
 
 ```sqf
@@ -55,4 +61,5 @@ EXAMPLE:
 Place a unit and call his Variable name `Miller`.
 
 Run this code.
+Miller setVariable ["CBRN_exposure", 0, true];
 ["CBRN_unitExposureLevelChanged", [Miller, 0], Miller] remoteExec ["CBA_fnc_targetEvent", 0, true];
