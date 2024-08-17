@@ -38,7 +38,7 @@ CODE: [_position, _Radius, _Lifetime, _ChemicalIndex, _verticleSpread, _Thicknes
 
 ```sqf
 EXAMPLE: 
-_GasPos= (getPosATL MissionPlacedOBJ) vectorAdd [0,0,3];
+_GasPos= (getPosATL MissionPlacedOBJ) vectorAdd [0,0,1];
 [_GasPos, 15, 60, 1, 2, 1] remoteExec ["CBRN_fnc_spawnMist", 0, true];
 ```
 
