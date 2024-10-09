@@ -19,11 +19,11 @@ _ship: Classname (str) - classname of the ship you want to jump in, example: "CO
 
 _EXAMPLES_
 ```sqf
-CODE: _Createdship = [_position, _direction, _Altitude, _Ship] remoteExecCall ["SciFiSupportPLUS_fnc_JumpShipIn", 2];;
+CODE: _Createdship = [_position, _direction, _Altitude, _Ship] remoteExecCall ["SciFiSupportPLUS_fnc_JumpShipIn", 2];
 
 Example: 
 _position = (getpos _MissionplacedOBJ);
-_Createdship = [_position, 45, 750, "COV_CCS"] remoteExecCall ["SciFiSupportPLUS_fnc_JumpShipIn", 2];;
+_Createdship = [_position, 45, 750, "COV_CCS"] remoteExecCall ["SciFiSupportPLUS_fnc_JumpShipIn", 2];
 ```
 ### Make Ship Moveable
 README: ANY ship NOT spawned in with the `Jump Ship in` module or function needs to run this function first!
