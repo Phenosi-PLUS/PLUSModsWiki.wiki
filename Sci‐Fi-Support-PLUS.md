@@ -19,11 +19,11 @@ _ship: Classname (str) - classname of the ship you want to jump in, example: "CO
 
 _EXAMPLES_
 ```sqf
-CODE: _Createdship = [_position, _direction, _Altitude, _Ship] call SciFiSupportPLUS_fnc_JumpShipIn;
+CODE: _Createdship = [_position, _direction, _Altitude, _Ship] remoteExecCall ["SciFiSupportPLUS_fnc_JumpShipIn", 2];;
 
 Example: 
 _position = (getpos _MissionplacedOBJ);
-_Createdship = [_position, 45, 750, "COV_CCS"] call SciFiSupportPLUS_fnc_JumpShipIn;
+_Createdship = [_position, 45, 750, "COV_CCS"] remoteExecCall ["SciFiSupportPLUS_fnc_JumpShipIn", 2];;
 ```
 ### Make Ship Moveable
 README: ANY ship NOT spawned in with the `Jump Ship in` module or function needs to run this function first!
@@ -35,7 +35,7 @@ _Ship: Argument - References the ship
 
 _EXAMPLES_
 ```sqf
-CODE: [_ShipObject] call ScifiSupportPLUS_fnc_MakeShipmoveable;
+CODE: [_ShipObject] remoteExecCall ["ScifiSupportPLUS_fnc_MakeShipmoveable", 2];
 
 Example: 
 // Select the ship.
@@ -44,7 +44,7 @@ OR can also be global
 _Ship = myship1;
 
 //EXAMPLE: initbox of an 3DEN placed ship.
-myship1 = [this] call ScifiSupportPLUS_fnc_MakeShipmoveable;
+myship1 = [this] remoteExecCall ["ScifiSupportPLUS_fnc_MakeShipmoveable", 2];
 ```
 
 ### Jump Ship Out
@@ -55,11 +55,11 @@ Object: Argument - Reference to the ship that needs to jump out.
 
 _EXAMPLES_
 ```sqf
-CODE: [_object] call ScifiSupportPLUS_fnc_JumpOut;
+CODE: [_object] remoteExecCall ["ScifiSupportPLUS_fnc_JumpOut", 2];
 
 Example: 
 _object = _MissionplacedOBJ;
-[_object] call ScifiSupportPLUS_fnc_JumpOut;
+[_object] remoteExecCall ["ScifiSupportPLUS_fnc_JumpOut", 2];
 ```
 ### Move Ship
 README: Use the ZEN context menu 'Move ship' when selecting any ship in ZEUS
@@ -74,7 +74,7 @@ _altitude: Number (There is no default as it depends on the height you set for y
 
 _EXAMPLES_
 ```sqf
-CODE: [_Shiptomove, _positiontomoveShip, _altitude] call ScifiSupportPLUS_fnc_moveShip_Scripted;
+CODE: [_Shiptomove, _positiontomoveShip, _altitude] remoteExecCall ["ScifiSupportPLUS_fnc_moveShip_Scripted", 2];
 
 Example: 
 // Select the ship.
@@ -86,18 +86,19 @@ _Shiptomove = myship1;
 _position = (getposATL _MissionplacedOBJ);
 
 //Run the move function.
-[_Shiptomove, _positiontomoveShip, _altitude] call ScifiSupportPLUS_fnc_moveShip_Scripted;
+[_Shiptomove, _positiontomoveShip, _altitude] remoteExecCall ["ScifiSupportPLUS_fnc_moveShip_Scripted", 2];
 ```
 
 ### Crash Ship
 _SYNTAX_
 ```sqf
 _object: Argument - References the ship
+_position: [Array] format [PositionATL] - Example: _pos = (getposATL _this);
 ```
 
 _EXAMPLES_
 ```sqf
-CODE: [_object] call SciFiSupportPLUS_fnc_CrashShip;
+CODE: [_object, _position] remoteExecCall ["ScifiSupportPLUS_fnc_CrashShip_Scripted", 2];
 
 Full Example:
 // Select the ship.
@@ -105,8 +106,15 @@ _object= _myship;
 OR can also be global
 _object= myship1;
 
+//position where to crash
+_position = (getposATL _something);
+OR do it based on the ship (just crashes forward from where it currently is)
+_CoreOBJ = _object getVariable "ScifiSupportPLUS_ship_CoreOBJ";
+_initPos = (_CoreOBJ modeltoWorld [500, 1000, 0]);
+_position = [(_initPos # 0), (_initPos # 1), 0];
+
 //Run the Crash function.
-[_object] call SciFiSupportPLUS_fnc_CrashShip;
+[_object, _position] remoteExecCall ["ScifiSupportPLUS_fnc_CrashShip_Scripted", 2];
 ```
 ## Resupply Pods
 ### Resupply Pods for every theme.
