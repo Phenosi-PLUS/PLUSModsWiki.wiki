@@ -26,9 +26,9 @@ _Radius: VALUE - Radius the Gas will spread across (meters)
 _Lifetime: VALUE - How long the mist should linger in seconds
 _ChemicalIndex: VALUE - SEE **Chemical index**
 _Thickness: VALUE - The thickness of the mist (Min. 1, to Max. 3)
-_verticleSpread: VALUE - Leave at 2, doesn't change anything for your purposes.
+_verticleSpread: VALUE - Leave at -0.1, doesn't change anything for your purposes.
 
-Note: You best leave _verticleSpread at `2 and _Thickness at `1`!
+Note: You best leave _verticleSpread at `-0.1 and _Thickness at `1`!
 ```
 
 _EXAMPLES_
