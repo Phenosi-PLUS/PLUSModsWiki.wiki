@@ -33,13 +33,13 @@ Note: You best leave _verticleSpread at `-0.1 and _Thickness at `1`!
 
 _EXAMPLES_
 ```sqf
-CODE: [_position, _Radius, _Lifetime, _ChemicalIndex, _verticleSpread, _Thickness] remoteExec ["CBRN_fnc_spawnMist", 0, true];
+CODE: [_position, _Radius, _Lifetime, _ChemicalIndex, _verticleSpread, _Thickness] remoteExec ["CBRN_fnc_spawnMist", 0];
 ```
 
 ```sqf
 EXAMPLE: 
-_GasPos= (getPosATL MissionPlacedOBJ) vectorAdd [0,0,1];
-[_GasPos, 15, 60, 1, 2, 1] remoteExec ["CBRN_fnc_spawnMist", 0, true];
+_GasPos= (getPosASL MissionPlacedOBJ) vectorAdd [0,0,1];
+[_GasPos, 15, 60, 1, 2, 1] remoteExec ["CBRN_fnc_spawnMist", 0];
 ```
 
 ### Chemical Leak
