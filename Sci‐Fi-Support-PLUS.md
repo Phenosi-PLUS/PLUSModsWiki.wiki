@@ -1493,3 +1493,51 @@ Example:
 _position = (getpos _MissionplacedOBJ);
 [_position,[resistance]] call PHAN_ScifiSupportPlus_fnc_Hl2_HeadCrab_Canister;
 ```
+
+### Combine Mortar
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position] spawn WBK_CB_simp_arty;
+
+Example: 
+_position = (getpos _MissionplacedOBJ);
+[_position] spawn WBK_CB_simp_arty;
+```
+
+### Combine Mortar (Barrage)
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position] spawn WBK_CB_simp_arty_barrage;
+
+Example: 
+_position = (getpos _MissionplacedOBJ);
+[_position] spawn WBK_CB_simp_arty_barrage;
+```
+
+### Combine Mortar (Gas)
+_SYNTAX_
+```sqf
+_position: [Array] - Example: _pos = (getpos _this);
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_position] spawn WBK_CB_simp_arty_gas;
+
+Example: 
+_position = (getpos _MissionplacedOBJ);
+[_position] spawn WBK_CB_simp_arty_gas;
+```
