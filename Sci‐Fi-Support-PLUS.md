@@ -260,6 +260,21 @@ Example:
 _position = (getpos _MissionplacedOBJ);
 [_position, 90, "OPTRE_Frigate_UNSC", true] call PHAN_ScifiSupportPlus_fnc_OPTRE_MACStrike;
 ```
+### MAC Strike (No ship)
+_SYNTAX_
+```sqf
+_positionASL: [Array] - Example: _pos = (getposASL _this);
+```
+
+_EXAMPLES_
+```sqf
+CODE:
+[_positionASL] call PHAN_ScifiSupportPlus_fnc_OPTRE_MACStrike_NoShip;
+
+Example: 
+_position = (getposASL _MissionplacedOBJ);
+[_position] call PHAN_ScifiSupportPlus_fnc_OPTRE_MACStrike_NoShip;
+```
 ### Squad drop pod (UNSC)
 _SYNTAX_
 ```sqf
