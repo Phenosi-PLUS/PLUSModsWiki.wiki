@@ -516,7 +516,11 @@ _selection: Value - What type of Units to spawn.
 > 1 is Jackals
 > 2 is Grunts
 > 3 is WBK: HALO
-> 4 is Mixed
+> 4 is Sword Elite (IMS)
+> 5 is Mixed (No hunters)
+> 6 is Hunter w/ Grunts
+> 7 is Hunter Team (2)
+> 8 is Mixed w/ Hunters
 ```
 
 _EXAMPLES_
@@ -638,7 +642,11 @@ _HeavyPodSelection: Value - What type of Units to spawn.
 > 1 is Jackals
 > 2 is Grunts
 > 3 is WBK: HALO
-> 4 is Mixed
+> 4 is Sword Elite (IMS)
+> 5 is Mixed (No hunters)
+> 6 is Hunter w/ Grunts
+> 7 is Hunter Team (2)
+> 8 is Mixed w/ Hunters
 _AmountofHeavyPods: Number - Number of Heavy Drop Pods to deploy.
 _LightPodSelection: Value - What type of Units to spawn.
 > 0 is Minor elite
