@@ -1007,6 +1007,7 @@ _position = (getpos _MissionplacedOBJ);
 ```
 
 ### Daemon Teleporter
+> **Note:** Single units (_amount = 1) and groups of spawned units (_amount = 2+) will show different scaling VFX/SFX
 **_SYNTAX_**
 ```sqf
 _position: Array - Position where the units will spawn.
@@ -1582,6 +1583,7 @@ _position = (getpos _MissionplacedOBJ);
 ```
 
 ### XEN Teleporter
+> **Note:** Single units (_amount = 1) and groups of spawned units (_amount = 2+) will show different scaling VFX/SFX
 **_SYNTAX_**
 ```sqf
 _position: Array - Position where the units will spawn.
@@ -1602,6 +1604,7 @@ _position = getPos _MissionPlacedOBJ;
 ```
 
 ### Combine Teleporter
+> **Note:** Single units (_amount = 1) and groups of spawned units (_amount = 2+) will show different scaling VFX/SFX
 **_SYNTAX_**
 ```sqf
 _position: Array - Position where the units will spawn.
