@@ -18,27 +18,29 @@ _direction: Number - direction the ship comes in from, uses compass bearings, se
 > 'NW'- 315
 _altitude: Number - (default 750)
 _ship: Classname (str) - classname of the ship you want to jump in, example: "COV_CCS".
+_side: [Array] - The side the dropped units will be on, Example: [west], [east], [resistance] or [civilian];
 ```
 
 _EXAMPLES_
 ```sqf
-CODE: _Createdship = [_position, _direction, _Altitude, _Ship] remoteExecCall ["SciFiSupportPLUS_fnc_JumpShipIn", 2];
+CODE: _Createdship = [_position, _direction, _Altitude, _Ship, _side] call SciFiSupportPLUS_fnc_JumpShipIn;
 
 Example: 
 _position = (getpos _MissionplacedOBJ);
-_Createdship = [_position, 45, 750, "COV_CCS"] remoteExecCall ["SciFiSupportPLUS_fnc_JumpShipIn", 2];
+_Createdship = [_position, 45, 750, "COV_CCS", [civilian]] call SciFiSupportPLUS_fnc_JumpShipIn;
 ```
 ### Make Ship Moveable
-README: ANY ship NOT spawned in with the `Jump Ship in` module or function needs to run this function first!
+> **Note:** Ships not spawned with the `Jump Ship In` module or function must run this first.
 
 _SYNTAX_
 ```sqf
 _Ship: Argument - References the ship
+_side: [Array] - The side the dropped units will be on, Example: [west], [east], [resistance] or [civilian];
 ```
 
 _EXAMPLES_
 ```sqf
-CODE: [_ShipObject] remoteExecCall ["ScifiSupportPLUS_fnc_MakeShipmoveable", 2];
+CODE: [_ShipObject, _side] call ScifiSupportPLUS_fnc_MakeShipmoveable;
 
 Example: 
 // Select the ship.
@@ -47,7 +49,7 @@ OR can also be global
 _Ship = myship1;
 
 //EXAMPLE: initbox of an 3DEN placed ship.
-myship1 = [this] remoteExecCall ["ScifiSupportPLUS_fnc_MakeShipmoveable", 2];
+myship1 = [this, [civilian]] call ScifiSupportPLUS_fnc_MakeShipmoveable;
 ```
 
 ### Jump Ship Out
@@ -58,14 +60,14 @@ Object: Argument - Reference to the ship that needs to jump out.
 
 _EXAMPLES_
 ```sqf
-CODE: [_object] remoteExecCall ["ScifiSupportPLUS_fnc_JumpOut", 2];
+CODE: [_object] call ScifiSupportPLUS_fnc_JumpOut;
 
 Example: 
 _object = _MissionplacedOBJ;
-[_object] remoteExecCall ["ScifiSupportPLUS_fnc_JumpOut", 2];
+[_object] call ScifiSupportPLUS_fnc_JumpOut;
 ```
 ### Move Ship
-README: Use the ZEN context menu 'Move ship' when selecting any ship in ZEUS
+> **Note:** You can use the ZEN context menu 'Move Ship' or 'Move Ship' Module (under [Scifi+] FTL system) in ZEUS or the script function below.
 OR use the code below.
 
 _SYNTAX_
@@ -77,7 +79,7 @@ _altitude: Number (There is no default as it depends on the height you set for y
 
 _EXAMPLES_
 ```sqf
-CODE: [_Shiptomove, _positiontomoveShip, _altitude] remoteExecCall ["ScifiSupportPLUS_fnc_moveShip_Scripted", 2];
+CODE: [_Shiptomove, _positiontomoveShip, _altitude] call ScifiSupportPLUS_fnc_moveShip_Scripted;
 
 Example: 
 // Select the ship.
@@ -89,7 +91,7 @@ _Shiptomove = myship1;
 _position = (getposATL _MissionplacedOBJ);
 
 //Run the move function.
-[_Shiptomove, _positiontomoveShip, _altitude] remoteExecCall ["ScifiSupportPLUS_fnc_moveShip_Scripted", 2];
+[_Shiptomove, _positiontomoveShip, _altitude] call ScifiSupportPLUS_fnc_moveShip_Scripted;
 ```
 
 ### Crash Ship
@@ -101,7 +103,7 @@ _position: [Array] format [PositionATL] - Example: _pos = (getposATL _this);
 
 _EXAMPLES_
 ```sqf
-CODE: [_object, _position] remoteExecCall ["ScifiSupportPLUS_fnc_CrashShip_Scripted", 2];
+CODE: [_object, _position] call ScifiSupportPLUS_fnc_CrashShip_Scripted;
 
 Full Example:
 // Select the ship.
@@ -117,7 +119,7 @@ _initPos = (_CoreOBJ modeltoWorld [500, 1000, 0]);
 _position = [(_initPos # 0), (_initPos # 1), 0];
 
 //Run the Crash function.
-[_object, _position] remoteExecCall ["ScifiSupportPLUS_fnc_CrashShip_Scripted", 2];
+[_object, _position] call ScifiSupportPLUS_fnc_CrashShip_Scripted;
 ```
 ## Resupply Pods
 ### Resupply Pods for every theme.
@@ -282,7 +284,7 @@ _position = (getposASL _MissionplacedOBJ);
 _SYNTAX_
 ```sqf
 _position: [Array] - Example: _pos = (getpos _this);
-_dropside: Argument - The side the dropped units will be on, Example: west, east or resistance;
+_dropside: [Array] - The side the dropped units will be on, Example: [west], [east], [resistance] or [civilian];
 _selection: Value - What type of Units to spawn.
 > 0 is Desert Camo
 > 1 is Marines (HCW) Camo
@@ -337,7 +339,7 @@ _SYNTAX_
 ```sqf
 _position: [Array] - Example: _pos = (getpos _this);
 _StructureToDrop: Classname (str) - classname of the Structure you want to use.
-_sidetodrop: Argument - The side the dropped units will be on, Example: west, east or resistance;
+_sidetodrop: [Array] - The side the dropped units will be on, Example: [west], [east], [resistance] or [civilian];
 _Structure_direction: Number - uses Compass bearings, see: [0, 45, 90, 135, 180, 225, 270, 315];
 ```
 
@@ -484,7 +486,7 @@ _position = (getpos _MissionplacedOBJ);
 _SYNTAX_
 ```sqf
 _position: [Array] - Example: _pos = (getpos _this);
-_dropside: Argument - The side the dropped units will be on, Example: west, east or resistance;
+_dropside: [Array] - The side the dropped units will be on, Example: [west], [east], [resistance] or [civilian];
 _selection: Value - What type of Units to spawn.
 > 0 is Minor elite
 > 1 is Major elite
@@ -510,7 +512,7 @@ _position = (getpos _MissionplacedOBJ);
 _SYNTAX_
 ```sqf
 _position: [Array] - Example: _pos = (getpos _this);
-_dropside: Argument - The side the dropped units will be on, Example: west, east or resistance;
+_dropside: [Array] - The side the dropped units will be on, Example: [west], [east], [resistance] or [civilian];
 _selection: Value - What type of Units to spawn.
 > 0 is Elites
 > 1 is Jackals
@@ -536,7 +538,7 @@ _position = (getpos _MissionplacedOBJ);
 _SYNTAX_
 ```sqf
 _position: [Array] - Example: _pos = (getpos _this);
-_dropside: Argument - The side the dropped units will be on, Example: west, east or resistance;
+_dropside: [Array] - The side the dropped units will be on, Example: [west], [east], [resistance] or [civilian];
 ```
 
 _EXAMPLES_
@@ -553,7 +555,7 @@ _SYNTAX_
 ```sqf
 _position: [Array] - Example: _pos = (getpos _this);
 _StructureToDrop: Classname (str) - classname of the Structure you want to use.
-_sidetodrop: Argument - The side the dropped units will be on, Example: west, east or resistance;
+_sidetodrop: [Array] - The side the dropped units will be on, Example: [west], [east], [resistance] or [civilian];
 _Structure_direction: Number - uses Compass bearings, see: [0, 45, 90, 135, 180, 225, 270, 315];
 ```
 
@@ -802,7 +804,7 @@ _position = (getpos _MissionplacedOBJ);
 _SYNTAX_
 ```sqf
 _position: [Array] - Example: _pos = (getpos _this);
-_dropside: Argument - The side the dropped units will be on, Example: west, east or resistance;
+_dropside: [Array] - The side the dropped units will be on, Example: [west], [east], [resistance] or [civilian];
 _selection: Value - What type of Units to spawn.
 > 0 is Human Flood
 > 1 is Covenant Flood
@@ -887,7 +889,7 @@ _position = (getpos _MissionplacedOBJ);
 _SYNTAX_
 ```sqf
 _position: [Array] - Example: _pos = (getpos _this);
-_dropside: Argument - The side the dropped units will be on, Example: west, east or resistance;
+_dropside: [Array] - The side the dropped units will be on, Example: [west], [east], [resistance] or [civilian];
 _selection: Value - What type of Units to spawn.
 > 0 is Basic droids
 > 1 is Geonosis Camo
@@ -1003,8 +1005,34 @@ Example:
 _position = (getpos _MissionplacedOBJ);
 [_position] call PHAN_ScifiSupportPlus_fnc_WH40K_Necron_Spawner;
 ```
+
+### Daemon Teleporter
+**_SYNTAX_**
+```sqf
+_position: Array - Position where the units will spawn.
+_side: Array - Side of the spawned units. Options: [west], [east], [resistance], or [civilian].
+_selection: Number - Type of units to spawn. Options include:
+  > 0 - Bloater (Boomer)
+  > 1 - Leapers & Screamers
+  > 2 - Corrupted
+  > 3 - Smasher (Spewer)
+  > 4 - Smasher (Hell Spawn)
+  > 5 - Smasher (Normal)
+  > 6 - Goliath
+  > 7 - Mixed (No Smashers)
+  > 8 - Mixed (With Smashers)
+_amount: Number - Number of units to spawn.
+```
+
+**_EXAMPLES_**
+```sqf
+// Spawn 5 Hell Spawn Smashers
+_position = getPos _MissionPlacedOBJ;
+[_position, [east], 4, 5] call PHEN_fnc_daemon_Teleporter;
+```
+
 ### Aircraft Vehicle drop
-Note: Cinerous (or Valkyrie)
+> **Note:** Cinerous (or Valkyrie)
 
 _SYNTAX_
 ```sqf
@@ -1389,7 +1417,7 @@ _position = (getpos _MissionplacedOBJ);
 _SYNTAX_
 ```sqf
 _position: [Array] - Example: _pos = (getpos _this);
-_dropside: Argument - The side the dropped units will be on, Example: west, east or resistance;
+_dropside: [Array] - The side the dropped units will be on, Example: [west], [east], [resistance] or [civilian];
 _selection: Value - What type of Units to spawn.
 > 0 is Bad Moons
 > 1 is Death Skulls
@@ -1473,7 +1501,7 @@ _SYNTAX_
 ```sqf
 _position: [Array] - Example: _pos = (getpos _this);
 _StructureToDrop: Classname (str) - classname of the Structure you want to use.
-_sidetodrop: Argument - The side the dropped units will be on, Example: west, east or resistance;
+_sidetodrop: [Array] - The side the dropped units will be on, Example: [west], [east], [resistance] or [civilian];
 _Structure_direction: Number - uses Compass bearings, see: [0, 45, 90, 135, 180, 225, 270, 315];
 ```
 
@@ -1492,7 +1520,7 @@ _position = (getpos _MissionplacedOBJ);
 _SYNTAX_
 ```sqf
 _position: [Array] - Example: _pos = (getpos _this);
-_dropside: Argument - The side the dropped units will be on, Example: west, east or resistance;
+_dropside: [Array] - The side the dropped units will be on, Example: [west], [east], [resistance] or [civilian];
 ```
 
 _EXAMPLES_
@@ -1551,4 +1579,47 @@ CODE:
 Example: 
 _position = (getpos _MissionplacedOBJ);
 [_position] spawn WBK_CB_simp_arty_gas;
+```
+
+### XEN Teleporter
+**_SYNTAX_**
+```sqf
+_position: Array - Position where the units will spawn.
+_side: Array - Side of the spawned units. Options: [west], [east], [resistance], or [civilian].
+_selection: Number - Type of units to spawn. Options include:
+  > 0 - Xen Infected
+  > 1 - Antlion
+  > 2 - Antlion Guardian
+  > 3 - Antlions + Guardian
+_amount: Number - Number of units to spawn.
+```
+
+**_EXAMPLES_**
+```sqf
+// Spawn 10 Antlions
+_position = getPos _MissionPlacedOBJ;
+[_position, [independent], 1, 10] call PHEN_fnc_XEN_Teleporter;
+```
+
+### Combine Teleporter
+**_SYNTAX_**
+```sqf
+_position: Array - Position where the units will spawn.
+_side: Array - Side of the spawned units. Options: [west], [east], [resistance], or [civilian].
+_selection: Number - Type of units to spawn. Options include:
+  > 0 - Strider
+  > 1 - Hunter
+  > 2 - Elite Synth
+  > 3 - OTA Soldier
+  > 4 - Assassin (Sniper)
+  > 5 - Assassin (SMG)
+  > 6 - Mixed (Half Life 2)
+_amount: Number - Number of units to spawn.
+```
+
+**_EXAMPLES_**
+```sqf
+// Spawn 3 Striders
+_position = getPos _MissionPlacedOBJ;
+[_position, [west], 0, 3] call PHEN_fnc_Combine_Teleporter;
 ```
