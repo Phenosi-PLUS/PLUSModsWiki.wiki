@@ -18,7 +18,7 @@ _direction: Number - direction the ship comes in from, uses compass bearings, se
 > 'NW'- 315
 _altitude: Number - (default 750)
 _ship: Classname (str) - classname of the ship you want to jump in, example: "COV_CCS".
-_side: [Array] - The side the dropped units will be on, Example: [west], [east], [resistance] or [civilian];
+_side: [Array] - The side the ship will be on, Example: [west], [east], [resistance] or [civilian];
 ```
 
 _EXAMPLES_
@@ -35,7 +35,7 @@ _Createdship = [_position, 45, 750, "COV_CCS", [civilian]] call SciFiSupportPLUS
 _SYNTAX_
 ```sqf
 _Ship: Argument - References the ship
-_side: [Array] - The side the dropped units will be on, Example: [west], [east], [resistance] or [civilian];
+_side: [Array] - The side the ship will be on, Example: [west], [east], [resistance] or [civilian];
 ```
 
 _EXAMPLES_
