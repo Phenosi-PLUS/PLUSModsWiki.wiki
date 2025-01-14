@@ -1544,11 +1544,11 @@ _position: [Array] - Example: _pos = (getpos _this);
 _EXAMPLES_
 ```sqf
 CODE:
-[_position] spawn WBK_CB_simp_arty;
+[_position] spawn ScifiSupportPLUS_Combine_simp_arty;
 
 Example: 
 _position = (getpos _MissionplacedOBJ);
-[_position] spawn WBK_CB_simp_arty;
+[_position] spawn ScifiSupportPLUS_Combine_simp_arty;
 ```
 
 ### Combine Mortar (Barrage)
@@ -1560,11 +1560,11 @@ _position: [Array] - Example: _pos = (getpos _this);
 _EXAMPLES_
 ```sqf
 CODE:
-[_position] spawn WBK_CB_simp_arty_barrage;
+[_position] spawn ScifiSupportPLUS_Combine_simp_arty_barrage;
 
 Example: 
 _position = (getpos _MissionplacedOBJ);
-[_position] spawn WBK_CB_simp_arty_barrage;
+[_position] spawn ScifiSupportPLUS_Combine_simp_arty_barrage;
 ```
 
 ### Combine Mortar (Gas)
@@ -1576,11 +1576,11 @@ _position: [Array] - Example: _pos = (getpos _this);
 _EXAMPLES_
 ```sqf
 CODE:
-[_position] spawn WBK_CB_simp_arty_gas;
+[_position] spawn ScifiSupportPLUS_Combine_simp_arty_gas;
 
 Example: 
 _position = (getpos _MissionplacedOBJ);
-[_position] spawn WBK_CB_simp_arty_gas;
+[_position] spawn ScifiSupportPLUS_Combine_simp_arty_gas;
 ```
 
 ### XEN Teleporter
