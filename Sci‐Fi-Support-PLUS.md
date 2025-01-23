@@ -1595,6 +1595,14 @@ _selection: Number - Type of units to spawn. Options include:
   > 1 - Antlion
   > 2 - Antlion Guardian
   > 3 - Antlions + Guardian
+  > 4 - Bullsquid
+  > 5 - Houndeye
+  > 6 - Mixed (No Xen infected)
+  > 7 - Mixed (No guardian)
+  > 8 - Mixed
+  > 9 - | Placeholder
+  > 10 - Custom unit (addon settings)
+  > 11 - | Placeholder
 _amount: Number - Number of units to spawn.
 ```
 
@@ -1616,10 +1624,18 @@ _selection: Number - Type of units to spawn. Options include:
   > 0 - Strider
   > 1 - Hunter
   > 2 - Elite Synth
-  > 3 - OTA Soldier
-  > 4 - Assassin (Sniper)
-  > 5 - Assassin (SMG)
-  > 6 - Mixed (Half Life 2)
+  > 3 - HLA: APF
+  > 4 - HLA: Wallhammer
+  > 5 - HL2: OTA soldier (AR2)
+  > 6 - Assassin (Sniper)
+  > 7 - Assassin (SMG)
+  > 8 - Mixed (Half Life 2)
+  > 9 - Mixed (Half Life: Alyx)
+  > 10 - Mixed (Wasteland Patrol)
+  > 11 - Mixed (Synths)
+  > 12 - | Placeholder
+  > 13 - Custom unit (addon settings)
+  > 14 - | Placeholder
 _amount: Number - Number of units to spawn.
 ```
 
