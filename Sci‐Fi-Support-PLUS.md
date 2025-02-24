@@ -678,6 +678,9 @@ _LightPodSelection: Value - What type of Units to spawn.
 > 10 - Custom unit (addon settings)
 > 11 - | Placeholder
 _AmountofLightPods: Number - Number of Light Drop Pods to deploy.
+_HunterPodSelection: Value - What type of Units to spawn.
+> 0 is Random Variant
+> 1 - Custom unit (addon settings)
 _AmountofHunterPods: Number - Number of Hunter Drop Pods to deploy.
 _EndWithJumpOut: Boolean - If true, the ship will leave after deploying the troops.
 ```
@@ -685,7 +688,7 @@ _EndWithJumpOut: Boolean - If true, the ship will leave after deploying the troo
 _EXAMPLES_
 ```sqf
 CODE:
-[_position, _direction, _dropside, _HeavyPodSelection, _AmountofHeavyPods, _LightPodSelection, _AmountofLightPods, _AmountofHunterPods, _EndWithJumpOut] call PHAN_ScifiSupportPlus_fnc_COV_TroopDeployment;
+[_position, _direction, _dropside, _HeavyPodSelection, _AmountofHeavyPods, _LightPodSelection, _AmountofLightPods, _HunterPodSelection, _AmountofHunterPods, _EndWithJumpOut] call PHAN_ScifiSupportPlus_fnc_COV_TroopDeployment;
 
 Example: 
 _position = (getpos _MissionplacedOBJ);
@@ -695,10 +698,11 @@ _HeavyPodSelection = "Elites";
 _AmountofHeavyPods = 3;
 _LightPodSelection = "Spec Ops";
 _AmountofLightPods = 4;
+_HunterPodSelection = 0;
 _AmountofHunterPods = 1;
 _EndWithJumpOut = true;
 
-[_position, _direction, _dropside, _HeavyPodSelection, _AmountofHeavyPods, _LightPodSelection, _AmountofLightPods, _AmountofHunterPods, _EndWithJumpOut] call PHAN_ScifiSupportPlus_fnc_COV_TroopDeployment;
+[_position, _direction, _dropside, _HeavyPodSelection, _AmountofHeavyPods, _LightPodSelection, _AmountofLightPods, _HunterPodSelection, _AmountofHunterPods, _EndWithJumpOut] call PHAN_ScifiSupportPlus_fnc_COV_TroopDeployment;
 ```
 
 ### Covenant QRF Deployment
