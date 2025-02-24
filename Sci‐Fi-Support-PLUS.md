@@ -294,6 +294,7 @@ _selection: Value - What type of Units to spawn.
 > 5 is Tropical Camo
 > 6 is Urban Camo
 > 7 is Woodland Camo
+> 8 is Custom unit (addon settings)
 ```
 
 _EXAMPLES_
@@ -497,6 +498,9 @@ _selection: Value - What type of Units to spawn.
 > 6 is Honor Guard elite
 > 7 is WBK: HALO elites
 > 8 is Sword Elite (IMS)
+> 9 - | Placeholder
+> 10 - Custom unit (addon settings)
+> 11 - | Placeholder
 ```
 
 _EXAMPLES_
@@ -523,6 +527,9 @@ _selection: Value - What type of Units to spawn.
 > 6 is Hunter w/ Grunts
 > 7 is Hunter Team (2)
 > 8 is Mixed w/ Hunters
+> 9 - | Placeholder
+> 10 - Custom unit (addon settings)
+> 11 - | Placeholder
 ```
 
 _EXAMPLES_
@@ -539,16 +546,20 @@ _SYNTAX_
 ```sqf
 _position: [Array] - Example: _pos = (getpos _this);
 _dropside: [Array] - The side the dropped units will be on, Example: [west], [east], [resistance] or [civilian];
+_selection: Value - What type of Units to spawn.
+> 0 is Random Variant
+> 1 | Custom unit (addon settings)
 ```
 
 _EXAMPLES_
 ```sqf
 CODE:
-[_position, _dropside] call PHAN_ScifiSupportPlus_fnc_COV_HunterDropPod;
+[_position, _dropside, _selection] call PHAN_ScifiSupportPlus_fnc_COV_HunterDropPod;
+
 
 Example: 
 _position = (getpos _MissionplacedOBJ);
-[_position, [east]] call PHAN_ScifiSupportPlus_fnc_COV_HunterDropPod;
+[_position, [east], 0] call PHAN_ScifiSupportPlus_fnc_COV_HunterDropPod;
 ```
 ### Structural Reinforcement
 _SYNTAX_
@@ -649,6 +660,9 @@ _HeavyPodSelection: Value - What type of Units to spawn.
 > 6 is Hunter w/ Grunts
 > 7 is Hunter Team (2)
 > 8 is Mixed w/ Hunters
+> 9 - | Placeholder
+> 10 - Custom unit (addon settings)
+> 11 - | Placeholder
 _AmountofHeavyPods: Number - Number of Heavy Drop Pods to deploy.
 _LightPodSelection: Value - What type of Units to spawn.
 > 0 is Minor elite
@@ -660,6 +674,9 @@ _LightPodSelection: Value - What type of Units to spawn.
 > 6 is Honor Guard elite
 > 7 is WBK: HALO elites
 > 8 is Sword Elite (IMS)
+> 9 - | Placeholder
+> 10 - Custom unit (addon settings)
+> 11 - | Placeholder
 _AmountofLightPods: Number - Number of Light Drop Pods to deploy.
 _AmountofHunterPods: Number - Number of Hunter Drop Pods to deploy.
 _EndWithJumpOut: Boolean - If true, the ship will leave after deploying the troops.
@@ -708,6 +725,9 @@ _LightPodSelection: Value - What type of Units to spawn.
 > 6 is Honor Guard elite
 > 7 is WBK: HALO elites
 > 8 is Sword Elite (IMS)
+> 9 - | Placeholder
+> 10 - Custom unit (addon settings)
+> 11 - | Placeholder
 _AmountofLightPods: Number - Number of Light Drop Pods to deploy.
 _AmountofBanshees: Number - Number of Banshees to deploy.
 _EndWithJumpOut: Boolean - If true, the ship will leave after deploying the troops.
@@ -896,6 +916,7 @@ _selection: Value - What type of Units to spawn.
 > 2 is Training
 > 3 is WBK: Droids
 > 4 is Mixed
+> 5 - Custom unit (addon settings)
 _linger: Boolean (Default: False) - The pod will stay and spawn units until destroyed.
 ```
 
@@ -1023,6 +1044,9 @@ _selection: Number - Type of units to spawn. Options include:
   > 6 - Goliath
   > 7 - Mixed (No Smashers)
   > 8 - Mixed (With Smashers)
+  > 9 - | Placeholder
+  > 10 - Custom unit (addon settings)
+  > 11 - | Placeholder
 _amount: Number - Number of units to spawn.
 ```
 
