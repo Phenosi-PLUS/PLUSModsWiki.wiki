@@ -794,17 +794,19 @@ _direction: Number - direction the ship comes in from, uses compass bearings, se
 > 'SW'- 225 
 > 'W'- 270
 > 'NW'- 315
-_ScarabType: Classname (str) - The type of Scarab that will be deployed by aircraft
+_shipType: Classname (str) - classname of the ship you want to jump in, example: "COV_CCS".
+_ScarabType: Classname (str) - The type of Scarab that will be deployed by aircraft, example: "OPTRE_FC_Scarab_Hull_Base".
+_dropside: [Array] - The side the dropped units will be on, Example: [west], [east], [resistance] or [civilian];
 ```
 
 _EXAMPLES_
 ```sqf
 CODE:
-[_position, _Direction,_ScarabType] call PHAN_ScifiSupportPlus_fnc_COV_ScarabDrop;
+[_position, _Direction,_shipType,_ScarabType,_dropside] call PHEN_fnc_COV_ScarabDrop;
 
 Example: 
 _position = (getpos _MissionplacedOBJ);
-[_position, 45,'NJP_Scarab_Hull_Base'] call PHAN_ScifiSupportPlus_fnc_COV_ScarabDrop;
+[_position, 45, "COV_CCS", 'OPTRE_FC_Scarab_Hull_Base', [east]] call PHEN_fnc_COV_ScarabDrop;
 ```
 
 ## Flood
