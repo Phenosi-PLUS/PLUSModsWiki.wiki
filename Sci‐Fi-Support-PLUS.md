@@ -212,33 +212,7 @@ Example:
 _position = (getpos _MissionplacedOBJ);
 [_position, 100,300] call PHAN_ScifiSupportPlus_fnc_OPTRE_ShredderCannon;
 ```
-### Armed Frigate
-_SYNTAX_
-```sqf
-_position: [Array] - Example: _pos = (getpos _this);
-_Ship_direction: Number - direction the ship comes in from, uses compass bearings, see:
-> 'N'- 0
-> 'NE'- 45
-> 'E'- 90 
-> 'SE'- 135
-> 'S'- 180
-> 'SW'- 225 
-> 'W'- 270
-> 'NW'- 315
-_altitude: Number - (default 750)
-_ship: Classname (str) - classname of the ship you want to jump in, example: "OPTRE_Frigate_UNSC".
-_Exitoptions : 0 = "Retreat (Jump out)", 1 = "Crash Ship"
-```
 
-_EXAMPLES_
-```sqf
-CODE:
-_Createdship = [_position, _Ship_direction, _Altitude, _Ship, _Exitoptions] call PHAN_ScifiSupportPlus_fnc_UNSC_ArmedFrigate;
-
-Example: 
-_position = (getpos _MissionplacedOBJ);
-_Createdship = [_position, 90, 750, "OPTRE_Frigate_UNSC", 0] call PHAN_ScifiSupportPlus_fnc_UNSC_ArmedFrigate;
-```
 ### MAC Strike
 _SYNTAX_
 ```sqf
@@ -602,40 +576,13 @@ _IsCaptive: Boolean - IF true enter Safe passage mode, Apply modifications to ai
 _EXAMPLES_
 ```sqf
 CODE:
-[_position,_Aircraft,_dropvehicle,_addcrew,_InsertDistance,_Ship_direction,_IsCaptive] call PHAN_ScifiSupportPlus_fnc_COV_SpiritVehicleDrop;
+[_position,_Aircraft,_dropvehicle,_addcrew,_InsertDistance,_Ship_direction,_IsCaptive] call PHEN_ScifiSupportPlus_fnc_VehicleDrop;
 
 Example: 
 _position = (getpos _MissionplacedOBJ);
-[_position,"OPTRE_FC_Spirit","OPTRE_FC_Ghost",true,2000,45,false] call PHAN_ScifiSupportPlus_fnc_COV_SpiritVehicleDrop;
-```
-### Armed Cruiser
-_SYNTAX_
-```sqf
-_position: [Array] - Example: _pos = (getpos _this);
-_Ship_direction: Number - direction the ship comes in from, uses compass bearings, see:
-> 'N'- 0
-> 'NE'- 45
-> 'E'- 90 
-> 'SE'- 135
-> 'S'- 180
-> 'SW'- 225 
-> 'W'- 270
-> 'NW'- 315
-_altitude: Number - (default 750)
-_ship: Classname (str) - classname of the ship you want to jump in, example: "COV_SDV".
-_Exitoptions : 0 = "Retreat (Jump out)", 1 = "Crash Ship"
-```
+[_position,"OPTRE_FC_Spirit","OPTRE_FC_Ghost",true,2000,45,false] call PHEN_ScifiSupportPlus_fnc_VehicleDrop;
 
-_EXAMPLES_
-```sqf
-CODE:
-_Createdship = [_position, _Ship_direction, _Altitude, _Ship, _EndChoice] call PHAN_ScifiSupportPlus_fnc_COV_ArmedCruiser;
-
-Example: 
-_position = (getpos _MissionplacedOBJ);
-_Createdship = [_position, 90, 750, "COV_SDV", 0] call PHAN_ScifiSupportPlus_fnc_COV_ArmedCruiser;
 ```
-
 ### Covenant Troop Deployment
 _SYNTAX_
 ```sqf
