@@ -988,18 +988,18 @@ _position = (getpos _MissionplacedOBJ);
 _position: Array - Position where the units will spawn.
 _side: Array - Side of the spawned units. Options: [west], [east], [resistance], or [civilian].
 _selection: Number - Type of units to spawn. Options include:
-  > 0 - Bloater (Boomer)
-  > 1 - Leapers & Screamers
-  > 2 - Corrupted
-  > 3 - Smasher (Spewer)
-  > 4 - Smasher (Hell Spawn)
-  > 5 - Smasher (Normal)
-  > 6 - Goliath
-  > 7 - Mixed (No Smashers)
-  > 8 - Mixed (With Smashers)
-  > 9 - | Placeholder
-  > 10 - Custom unit (addon settings)
-  > 11 - | Placeholder
+> 0 - Bloater (Boomer)
+> 1 - Leaper
+> 2 - Screamer
+> 3 - Corrupted
+> 4 - Smasher (Spewer)
+> 5 - Smasher (Hell Spawn)
+> 6 - Smasher (Normal)
+> 7 - Goliath
+> 8 - Mixed (No Bosses)
+> 9 - Mixed (w/ Smashers)
+> 10 - Custom unit (addon settings)
+> 11 - Mixed (All)
 _amount: Number - Number of units to spawn.
 ```
 
