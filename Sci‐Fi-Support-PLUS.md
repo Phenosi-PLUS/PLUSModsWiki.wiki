@@ -912,18 +912,18 @@ _EXAMPLES_
 ```sqf
 CODE:
 //single Turbo Laser
-[_position] call PHAN_ScifiSupportPlus_fnc_SW_TurboLaser;
+[_position] spawn PHAN_ScifiSupportPlus_fnc_SW_TurboLaser;
 //Volley of Turbo Lasers
-[_position,_Radius,_Amount] call PHAN_ScifiSupportPlus_fnc_SW_TurboLaserVolley;
+[_position,_Radius,_Amount] spawn PHAN_ScifiSupportPlus_fnc_SW_TurboLaserVolley;
 
 Example: 
 //single Turbo Laser
 _position = (getpos _MissionplacedOBJ);
-[_position] call PHAN_ScifiSupportPlus_fnc_SW_TurboLaser;
+[_position] spawn PHAN_ScifiSupportPlus_fnc_SW_TurboLaser;
 
 //Volley of Turbo Lasers
 _position = (getpos _MissionplacedOBJ);
-[_position,100,3] call PHAN_ScifiSupportPlus_fnc_SW_TurboLaserVolley;
+[_position,100,3] spawn PHAN_ScifiSupportPlus_fnc_SW_TurboLaserVolley;
 ```
 
 ### Blaster Volley
