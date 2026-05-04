@@ -57,6 +57,36 @@ _object = _MissionplacedOBJ;
 
 ---
 
+### Support Ship (Activate)
+
+Activates a jumped-in ship as a support ship: arms it with faction-appropriate missiles, optionally attaches extra turrets, sets custom HP, and defines what happens when the ship is destroyed.
+
+_SYNTAX_
+```sqf
+_ship: Argument - The ship object returned by SciFiSupportPLUS_fnc_JumpShipIn
+_targetInfantry: Boolean - If true, the ship will target infantry threats (default: false)
+_targetVehicle: Boolean - If true, the ship will target vehicle threats, always targets other ships regardless (default: true)
+_AddTurret: Boolean - If true, add extra turrets to the ship based on faction (default: false)
+_SupportShip_ExtraTurret_amount: Number - How many extra turrets to add (default: 1)
+_AddTurret_UseCustom: Boolean - If true, use the custom turret classname set in CBA addon options (default: false)
+_SupportShip_CustomHP: Number - Custom HP for the support ship; uses CBA addon option by default
+_deathCondition: Number - What happens when the ship's turret is killed:
+> 0 - Crash Ship
+> 1 - Retreat (Jump out)
+```
+
+_EXAMPLES_
+```sqf
+CODE: [_ship, _targetInfantry, _targetVehicle, _AddTurret, _SupportShip_ExtraTurret_amount, _AddTurret_UseCustom, _SupportShip_CustomHP, _deathCondition] call ScifiSupportPLUS_FTL_SupportShip;
+
+Example:
+_position = (getpos _MissionplacedOBJ);
+_ship = [_position, 90, 750, "COV_CCS", [east]] call SciFiSupportPLUS_fnc_JumpShipIn;
+[_ship, false, true, true, 2, false, 1000, 1] call ScifiSupportPLUS_FTL_SupportShip;
+```
+
+---
+
 ### Move Ship
 
 > **Note:** You can also use the ZEN context menu 'Move Ship' or the 'Move Ship' module (under [Sci-Fi+] FTL Systems) in Zeus.
