@@ -791,8 +791,7 @@ _position = (getpos _MissionplacedOBJ);
 
 ### Omnissiah's Blessing
 
-Instantly repairs all vehicles within a radius and plays a golden divine visual and audio effect for a configurable duration. Continues repairing vehicles that enter the area while active.
-
+repairs/rearms all vehicles within a radius over time and plays a golden divine visual and audio effect for a configurable duration.
 _SYNTAX_
 ```sqf
 _position: [Array] - Centre of the blessing area
