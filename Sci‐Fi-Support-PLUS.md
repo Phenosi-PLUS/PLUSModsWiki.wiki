@@ -789,6 +789,28 @@ _position = (getpos _MissionplacedOBJ);
 
 ## Warhammer 40K
 
+### Omnissiah's Blessing
+
+Instantly repairs all vehicles within a radius and plays a golden divine visual and audio effect for a configurable duration. Continues repairing vehicles that enter the area while active.
+
+_SYNTAX_
+```sqf
+_position: [Array] - Centre of the blessing area
+_radius: Number - Radius in meters (default: 50)
+_duration: Number - How long the blessing lasts in seconds (default: 30)
+```
+
+_EXAMPLES_
+```sqf
+CODE: [_position, _radius, _duration] call PHAN_ScifiSupportPlus_fnc_WH40K_OmnissiahsBlessing;
+
+Example:
+_position = (getpos _MissionplacedOBJ);
+[_position, 75, 30] call PHAN_ScifiSupportPlus_fnc_WH40K_OmnissiahsBlessing;
+```
+
+---
+
 ### Daemon Teleporter
 
 _SYNTAX_
