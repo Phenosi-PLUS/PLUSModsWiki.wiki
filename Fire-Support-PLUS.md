@@ -326,6 +326,9 @@ _pos = (getpos MissionPlacedOBJ);
 ```
 
 ### Variable Nuke (Freestyle's nuke)
+
+Provided by the bundled `FreestylesNuclearBombs` PBO, which ships with this mod. The Zeus module and function registration are handled by that PBO. The syntax below is for calling the function directly from SQF.
+
 _SYNTAX_
 
 ```sqf
@@ -395,4 +398,183 @@ CODE: [MissionPlacedOBJ,50,true,true] remoteExec ["PHAN_fnc_alias_bomb_ini", 0, 
 ```sqf
 EXAMPLE: [MissionPlacedOBJ,50,true,true] remoteExec ["PHAN_fnc_alias_bomb_ini", 0, true];
 ```
+
+---
+
+### Barrage Shape Dispatch
+
+Shared dispatch function used by the 230mm, 82mm, and 155mm barrage modules. Can be called directly to fire a shaped barrage from any position.
+
+_SYNTAX_
+
+```sqf
+_pos       : [Array] format [PositionAGLS]
+_ammo      : String - ammo classname (e.g. "R_230mm_HE", "Sh_82mm_AMOS", "Sh_155mm_AMOS")
+_sizeX     : Number - spread width in meters
+_sizeY     : Number - spread depth in meters (used as line width for Creeping/Linear)
+_areaRot   : Number - area rotation in degrees (used by Box shape)
+_amount    : Number - rounds per gun
+_guns      : Number - number of guns
+_interval  : Number - seconds between rounds per gun
+_shape     : Number - 0=Default (circular), 1=Creeping, 2=Linear, 3=Box
+_heading   : Number - direction in degrees: 0=N, 45=NE, 90=E, 135=SE, 180=S, 225=SW, 270=W, 315=NW
+_tot       : Bool   - Time on Target: staggers gun delays for rolling fire when true
+_walkSteps : Number - Creeping shape: number of fire lines
+_walkStep  : Number - Creeping shape: meters between each line
+_soundDist : Number - sound audibility range in meters
+_soundVol  : Number - sound volume
 ```
+
+_EXAMPLES_
+```sqf
+CODE: [_pos, _ammo, _sizeX, _sizeY, _areaRot, _amount, _guns, _interval, _shape, _heading, _tot, _walkSteps, _walkStep, _soundDist, _soundVol] call PHAN_fnc_BarrageShapeDispatch;
+```
+
+```sqf
+// Default circular 82mm barrage, 3 guns, TOT enabled
+_pos = getPos MissionPlacedOBJ;
+[_pos, "Sh_82mm_AMOS", 80, 80, 0, 5, 3, 5, 0, 0, true, 5, 30, 750, 150] call PHAN_fnc_BarrageShapeDispatch;
+```
+
+```sqf
+// Creeping 155mm barrage advancing east, 5 lines, 40m apart
+_pos = getPos MissionPlacedOBJ;
+[_pos, "Sh_155mm_AMOS", 100, 60, 0, 3, 2, 7, 1, 90, false, 5, 40, 750, 150] call PHAN_fnc_BarrageShapeDispatch;
+```
+
+```sqf
+// Linear 230mm barrage along a north-south axis
+_pos = getPos MissionPlacedOBJ;
+[_pos, "R_230mm_HE", 200, 30, 0, 8, 1, 3, 2, 0, false, 5, 30, 2000, 150] call PHAN_fnc_BarrageShapeDispatch;
+```
+
+---
+
+### Smoke Shell Barrage (Colored)
+
+Fires colored 82mm artillery smoke shells. The smoke uses artillery-weight smoke with the correct color. White smoke is the original `Smoke_82mm_AMOS_White`; colored variants are custom ammo classes.
+
+**Available colored ammo classes:**
+- `PHAN_Smoke_82mm_Red`
+- `PHAN_Smoke_82mm_Green`
+- `PHAN_Smoke_82mm_Yellow`
+- `PHAN_Smoke_82mm_Blue`
+- `PHAN_Smoke_82mm_Purple`
+- `PHAN_Smoke_82mm_Orange`
+
+All inherit from `Smoke_82mm_AMOS_White` and work identically with `BIS_fnc_fireSupportVirtual`.
+
+_SYNTAX_
+
+```sqf
+target: [Position], [Object] or [String]
+ammo:   String - one of the PHAN_Smoke_82mm_* classes listed above
+radius: Number - spread radius in meters
+rounds: Number - number of smoke shells
+```
+
+_EXAMPLES_
+```sqf
+CODE: [target, "PHAN_Smoke_82mm_Red", radius, rounds, 3, {false}, 0, 750, 150] spawn BIS_fnc_fireSupportVirtual;
+```
+
+```sqf
+EXAMPLE:
+_pos = getPos MissionPlacedOBJ;
+[_pos, "PHAN_Smoke_82mm_Green", 30, 4, 3, {false}, 0, 750, 150] spawn BIS_fnc_fireSupportVirtual;
+```
+
+---
+
+### Cluster / DPICM Strike
+
+Fires artillery cluster shells or air-dropped CBU that air-burst and scatter bomblets over an area. Unexploded bomblets remain as UXO hazards.
+
+_SYNTAX_
+
+```sqf
+_pos         : [Array] format [PositionAGLS]
+_clusterType : Number - 0=155mm Artillery, 1=230mm MLRS, 2=Air-Dropped CBU
+_dudRate     : Number - 0=None (clean), 1=Realistic (7% UXO), 2=Heavy (25% UXO)
+_salvos      : Number - number of shells
+_interval    : Number - seconds between shells
+_radius      : Number - spread radius in meters
+_shooter     : Object - shooter object for kill attribution (optional, use objNull if not needed)
+```
+
+**Ammo classes by type and dud rate:**
+
+| Type | Realistic | Clean |
+|---|---|---|
+| 155mm | `Cluster_155mm_AMOS` | `PHAN_Cluster_155mm_Clean` |
+| 230mm | `R_230mm_Cluster` | `PHAN_Cluster_230mm_Clean` |
+| CBU | `BombCluster_01_Ammo_F` | `BombCluster_01_Ammo_F` |
+
+_EXAMPLES_
+```sqf
+// 155mm artillery cluster, 2 salvos, realistic dud rate
+_pos = getPos MissionPlacedOBJ;
+private _sfx = call FSPLUS_fnc_SelectMortarSFX;
+[_pos, "Cluster_155mm_AMOS", 80, 1, 0, {false}, 0, 750, 150, [_sfx]] spawn BIS_fnc_fireSupportVirtual;
+[_pos, "Cluster_155mm_AMOS", 80, 1, 0, {false}, 5, 750, 150, [_sfx]] spawn BIS_fnc_fireSupportVirtual;
+```
+
+```sqf
+// Air-dropped CBU
+_pos = getPos MissionPlacedOBJ;
+private _cbu = createVehicle ["BombCluster_01_Ammo_F", _pos vectorAdd [0,0,100], [], 0, "CAN_COLLIDE"];
+_cbu setVectorDir [0, 0, -1];
+_cbu setVelocity [0, 0, -200];
+```
+
+---
+
+### Thermobaric Strike
+
+Two-stage fuel-air explosive. A `PHAN_FAE_Bomb` falls and detonates on impact, then after 0.6 seconds a secondary blast (`PHAN_FAE_SecondaryBlast*`) detonates at the same position for the overpressure wave. Both stages use the `PHAN_FAE_Fx` explosion effect.
+
+**Secondary blast classes by size:**
+- `PHAN_FAE_SecondaryBlast` - Light, indirectHitRange 20m
+- `PHAN_FAE_SecondaryBlast_Standard` - Standard, indirectHitRange 30m
+- `PHAN_FAE_SecondaryBlast_Heavy` - Heavy, indirectHitRange 45m
+
+_SYNTAX_ (two-stage effect trigger)
+
+```sqf
+_position   : [Array] format [PositionAGLS] - impact position (use getPosASL of the bomb)
+_blastRadius: Number - 20=Light, 30=Standard, 45=Heavy (selects secondary blast class)
+```
+
+_EXAMPLES_
+```sqf
+CODE: [_position, _blastRadius] call PHAN_fnc_Thermobaric_Bomb;
+```
+
+```sqf
+// Spawn a FAE bomb and trigger the two-stage effect on impact
+_pos = getPos MissionPlacedOBJ;
+private _bomb = createVehicle ["PHAN_FAE_Bomb", _pos vectorAdd [0,0,500], [], 0, "CAN_COLLIDE"];
+_bomb setVectorDir [0, 0, -1];
+_bomb setVelocity [0, 0, -80];
+[_bomb, 30] spawn {
+    params ["_bomb", "_blastRadius"];
+    waitUntil { !alive _bomb || isNull _bomb };
+    private _impactPos = getPosASL _bomb;
+    [_impactPos, _blastRadius] call PHAN_fnc_Thermobaric_Bomb;
+};
+```
+
+---
+
+## Deprecated
+
+These entries are no longer active or have been superseded. Kept here for reference only.
+
+---
+
+
+### Smoke Shells (White) module - DEPRECATED
+
+The dedicated white smoke Zeus module (`PHAN_fnc_ModuleSmokeWhite`, CBA setting `FSPLUS_Smoke_white`) is disabled by default and superseded by the **Smoke Shell Barrage** module, which covers white and all colored variants from a single module.
+
+The underlying ammo class `Smoke_82mm_AMOS_White` and direct `BIS_fnc_fireSupportVirtual` calls with it still function correctly. Only the dedicated module is retired.
