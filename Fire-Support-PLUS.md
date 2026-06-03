@@ -547,7 +547,7 @@ _blastRadius: Number - 20=Light, 30=Standard, 45=Heavy (selects secondary blast 
 
 _EXAMPLES_
 ```sqf
-CODE: [_position, _blastRadius] call PHAN_fnc_Thermobaric_Bomb;
+CODE: [_position, _blastRadius] spawn PHAN_fnc_Thermobaric_Bomb;
 ```
 
 ```sqf
@@ -560,7 +560,7 @@ _bomb setVelocity [0, 0, -80];
     params ["_bomb", "_blastRadius"];
     waitUntil { !alive _bomb || isNull _bomb };
     private _impactPos = getPosASL _bomb;
-    [_impactPos, _blastRadius] call PHAN_fnc_Thermobaric_Bomb;
+    [_impactPos, _blastRadius] spawn PHAN_fnc_Thermobaric_Bomb;
 };
 ```
 
@@ -578,3 +578,4 @@ These entries are no longer active or have been superseded. Kept here for refere
 The dedicated white smoke Zeus module (`PHAN_fnc_ModuleSmokeWhite`, CBA setting `FSPLUS_Smoke_white`) is disabled by default and superseded by the **Smoke Shell Barrage** module, which covers white and all colored variants from a single module.
 
 The underlying ammo class `Smoke_82mm_AMOS_White` and direct `BIS_fnc_fireSupportVirtual` calls with it still function correctly. Only the dedicated module is retired.
+
